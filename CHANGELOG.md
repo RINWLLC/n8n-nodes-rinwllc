@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.8] - 2026-12-02
+
+### Fixed
+- **Enable Welcome Message** is back on both conversational automation operations. Meta's Conversational Automation API reference documents `enable_welcome_message`; its removal in 3.1.6 was a mistake.
+- **Clear Commands** removes all commands (sends an empty list). Leaving Commands empty keeps them unchanged.
+- The WhatsApp webhook trigger rejects a wrong-length signature instead of raising an error.
+
 ## [3.1.7] - 2026-12-02
 
 ### Added
@@ -26,7 +33,7 @@ Every request the RINW (WhatsApp) node sends was compared with Meta's current do
 - Conversational automation **Commands** is a typed list (name, description). A saved text value is sent as written.
 
 ### Removed
-- "Enable Welcome Message": not part of Meta's conversational components API.
+- "Enable Welcome Message" (restored in 3.1.8).
 - Flow "Exchange Data": `data_exchange` is an action Meta sends to your endpoint, not a Graph API request. Use the RINW Flow Trigger to answer it.
 
 ## [3.1.5] - 2026-12-02
@@ -269,6 +276,7 @@ For more information, visit:
 - **GitHub Repository**: https://github.com/RINWLLC/n8n-nodes-rinwllc
 - **Documentation**: https://rinw.sa
 
+[3.1.8]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.1.7...v3.1.8
 [3.1.7]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.1.6...v3.1.7
 [3.1.6]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.1.5...v3.1.6
 [3.1.5]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.1.4...v3.1.5

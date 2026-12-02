@@ -10,6 +10,16 @@ import {
 	NodeOperationError,
 } from 'n8n-workflow';
 
+/** A commands value saved as text by an earlier version: Meta takes an array, so JSON text is parsed; other text is sent as written. */
+function parseSavedCommands(text: string): string | IDataObject[] {
+	try {
+		const parsed = JSON.parse(text);
+		return Array.isArray(parsed) ? parsed : text;
+	} catch {
+		return text;
+	}
+}
+
 export class Rinwllc implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'RINW Cloud API',
@@ -2290,6 +2300,19 @@ export class Rinwllc implements INodeType {
 				placeholder: 'Help me get started',
 			},
 			{
+				displayName: 'Enable Welcome Message',
+				name: 'enableWelcomeMessage',
+				type: 'boolean',
+				displayOptions: {
+					show: {
+						resource: ['phoneNumber'],
+						operation: ['updateConversationalAutomation'],
+					},
+				},
+				default: false,
+				description: 'Whether to send a welcome message when a user opens a chat with the business for the first time',
+			},
+			{
 				displayName: 'Clear Prompts',
 				name: 'clearPrompts',
 				type: 'boolean',
@@ -2338,6 +2361,19 @@ export class Rinwllc implements INodeType {
 						],
 					},
 				],
+			},
+			{
+				displayName: 'Clear Commands',
+				name: 'clearCommands',
+				type: 'boolean',
+				displayOptions: {
+					show: {
+						resource: ['phoneNumber'],
+						operation: ['updateConversationalAutomation'],
+					},
+				},
+				default: false,
+				description: 'Whether to remove all existing commands. Leave off and leave Commands empty to keep them unchanged.',
 			},
 
 			{
@@ -2786,6 +2822,19 @@ export class Rinwllc implements INodeType {
 			// ========================================
 			// CONVERSATIONAL AUTOMATION FIELDS
 			// ========================================
+			{
+				displayName: 'Enable Welcome Message',
+				name: 'enableAutomation',
+				type: 'boolean',
+				displayOptions: {
+					show: {
+						resource: ['businessProfile'],
+						operation: ['updateConversationalAutomation'],
+					},
+				},
+				default: false,
+				description: 'Whether to send a welcome message when a user opens a chat with the business for the first time',
+			},
 			{
 				displayName: 'Prompts',
 				name: 'automationCommands',
@@ -3852,9 +3901,10 @@ export class Rinwllc implements INodeType {
 							},
 						);
 					} else if (operation === 'updateConversationalAutomation') {
-												const commands = this.getNodeParameter('automationCommands', i, '') as string;
+												const enabledValue = this.getNodeParameter('enableAutomation', i, false) as boolean;
+						const commands = this.getNodeParameter('automationCommands', i, '') as string;
 
-						const body: any = {};
+						const body: any = { enable_welcome_message: enabledValue };
 						if (commands) {
 							body.prompts = commands.split(',').map((c) => c.trim()).filter((c) => c);
 						}
@@ -4073,7 +4123,8 @@ export class Rinwllc implements INodeType {
 							},
 						);
 					} else if (operation === 'updateConversationalAutomation') {
-												const promptsValue = this.getNodeParameter('prompts', i, []) as string[] | string;
+												const enableWelcome = this.getNodeParameter('enableWelcomeMessage', i, false) as boolean;
+						const promptsValue = this.getNodeParameter('prompts', i, []) as string[] | string;
 						const clearPrompts = this.getNodeParameter('clearPrompts', i, false) as boolean;
 						// A saved JSON text (workflows from before 3.1.4) is sent as written, including an empty list.
 						const prompts: string[] | undefined = clearPrompts
@@ -4085,11 +4136,16 @@ export class Rinwllc implements INodeType {
 						// A saved text (workflows from before 3.1.6) is sent as written.
 						const commandList = typeof commandsValue === 'string' ? [] : ((commandsValue.command as IDataObject[]) ?? []);
 						// Typed commands go as the array Meta documents: [{ command_name, command_description }].
-						const commands: string | IDataObject[] = typeof commandsValue === 'string' ? commandsValue : commandList;
+						const clearCommands = this.getNodeParameter('clearCommands', i, false) as boolean;
+						const commands: string | IDataObject[] | undefined = clearCommands
+							? []
+							: typeof commandsValue === 'string'
+								? (commandsValue ? parseSavedCommands(commandsValue) : undefined)
+								: commandList.length > 0 ? commandList : undefined;
 
-						const body: any = {};
+						const body: any = { enable_welcome_message: enableWelcome };
 												if (prompts !== undefined) body.prompts = prompts;
-						if (commands.length > 0) body.commands = commands;
+						if (commands !== undefined) body.commands = commands;
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,

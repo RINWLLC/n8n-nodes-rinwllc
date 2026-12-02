@@ -130,7 +130,10 @@ export class RinwllcTrigger implements INodeType {
 			hmac.update(bodyString);
 			const calculatedSignature = 'sha256=' + hmac.digest('hex');
 
-			if (!crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(calculatedSignature))) {
+			const given = Buffer.from(signature);
+			const expected = Buffer.from(calculatedSignature);
+			// timingSafeEqual throws on different lengths; a wrong-length signature is simply invalid.
+			if (given.length !== expected.length || !crypto.timingSafeEqual(given, expected)) {
 				return {
 					webhookResponse: 'Unmatching signature',
 					workflowData: [],
