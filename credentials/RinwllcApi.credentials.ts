@@ -42,8 +42,8 @@ export class RinwllcApi implements ICredentialType {
 			displayName: 'API Version',
 			name: 'apiVersion',
 			type: 'string',
-			default: 'v24.0',
-			description: 'Cloud API version (e.g., v24.0)',
+			default: 'v27.0',
+			description: 'Cloud API version (e.g., v27.0)',
 		},
 		{
 			displayName: 'App Secret',

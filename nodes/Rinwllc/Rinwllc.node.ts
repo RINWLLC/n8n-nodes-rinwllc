@@ -2980,7 +2980,7 @@ export class Rinwllc implements INodeType {
 		const returnData: INodeExecutionData[] = [];
 		const credentials = await this.getCredentials('rinwllcApi');
 
-		const apiVersion = credentials.apiVersion || 'v24.0';
+		const apiVersion = credentials.apiVersion || 'v27.0';
 		const phoneNumberId = credentials.phoneNumberId;
 		const businessAccountId = credentials.businessAccountId;
 		const baseUrl = `https://graph.facebook.com/${apiVersion}`;

@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.1] - 2026-12-02
+
+### Changed
+- Meta Graph API version: the **RINW Cloud API** credential and the **RINW** node now default to **v27.0** (was v24.0), the version RINW's Meta app uses. Credentials that already store another version keep it; set it to `v27.0` to update them.
+
 ## [3.1.0] - 2026-12-02
 
 ### Added
@@ -205,6 +210,7 @@ For more information, visit:
 - **GitHub Repository**: https://github.com/RINWLLC/n8n-nodes-rinwllc
 - **Documentation**: https://rinw.sa
 
+[3.1.1]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.1.0...v3.1.1
 [3.1.0]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.0.0...v3.1.0
 [3.0.0]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v2.0.4...v3.0.0
 [2.0.0]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v1.0.0...v2.0.0
