@@ -1,10 +1,11 @@
 # @rinwllc/n8n-nodes-rinwllc
 
-![RINW Company](https://rinw.sa/logo-mark.svg)
+![RINW Company](https://r2.rinw.sa/images/rinw_face_black_on_white.svg)
 
-**RINW Company** - Cloud API integration for n8n
+**RINW Company** nodes for n8n:
 
-Send messages, media, templates, and manage business communications directly from your n8n workflows.
+- **RINW KPI** and **RINW KPI Trigger**: connect n8n to the [KPI platform](https://m.rinw.sa) by RINW Company. Read your WhatsApp forms and their responses, start a workflow on every new response, and review applications.
+- **RINW** (WhatsApp Cloud API): send messages, media and templates, and manage your business account from your workflows.
 
 ## Installation
 
@@ -21,17 +22,49 @@ Send messages, media, templates, and manage business communications directly fro
 npm install @rinwllc/n8n-nodes-rinwllc
 ```
 
-## Configuration
+## RINW KPI
+
+### Credentials
+
+1. Sign in to the KPI platform at https://m.rinw.sa.
+2. Open **My forms → API keys**, name a key and create it. Copy it: it is shown once.
+3. In n8n, create **RINW KPI API** credentials and paste the key. Keep the API address `https://api.rinw.sa/v1`.
+
+### Nodes
+
+| Node | What it does |
+|---|---|
+| **RINW KPI Trigger** | Starts the workflow for each new response to the form you choose (checked on n8n's polling schedule). |
+| **RINW KPI → Form** | Get one form, or all your forms (status, number of responses, WhatsApp share link). |
+| **RINW KPI → Response** | Get one response, or a form's responses (optionally only those received after a given time). |
+| **RINW KPI → Review Application** | Set an application's status (new, under review, shortlisted, accepted, rejected) and note, and optionally tell the applicant on WhatsApp. |
+
+Phone numbers in responses are masked (last four digits), as in the platform.
+
+### API
+
+The nodes use the RINW KPI API. Authenticate with `Authorization: Bearer <key>`.
+
+| Method and path | Returns |
+|---|---|
+| `GET /v1/me` | Checks the key |
+| `GET /v1/forms` | Your forms |
+| `GET /v1/forms/{id}` | One form |
+| `GET /v1/forms/{id}/responses?since=<ms>&limit=<1-100>` | Responses received after `since`, oldest first |
+| `GET /v1/responses/{id}` | One response |
+| `POST /v1/responses/{id}/review` | Body `{"status": "...", "note": "...", "notify": true}` |
+
+## RINW (WhatsApp Cloud API)
 
 ### Credentials Setup
 
 1. Get your API credentials from Meta for Developers
-2. In n8n, create new **RINW API** credentials
+2. In n8n, create new **RINW Cloud API** credentials
 3. Enter the following:
    - **Access Token**: Your access token
-   - **Phone Number ID**: Your phone number ID  
+   - **Phone Number ID**: Your phone number ID
    - **Business Account ID**: (Optional) Your business account ID
-   - **API Version**: v21.0 (or your preferred version)
+   - **API Version**: v24.0 (the default)
 
 ## Features
 
@@ -60,7 +93,7 @@ npm install @rinwllc/n8n-nodes-rinwllc
 {
   "resource": "message",
   "operation": "sendText",
-  "to": "966565430200",
+  "to": "9665XXXXXXXX",
   "message": "Hello from RINW Company!",
   "previewUrl": true
 }
@@ -72,7 +105,7 @@ npm install @rinwllc/n8n-nodes-rinwllc
 {
   "resource": "message",
   "operation": "sendInteractive",
-  "to": "966565430200",
+  "to": "9665XXXXXXXX",
   "bodyText": "Choose an option:",
   "buttons": [
     {"type": "reply", "reply": {"id": "opt1", "title": "Option 1"}},
@@ -87,7 +120,7 @@ npm install @rinwllc/n8n-nodes-rinwllc
 {
   "resource": "media",
   "operation": "sendImage",
-  "to": "966565430200",
+  "to": "9665XXXXXXXX",
   "mediaUrl": "https://example.com/image.jpg",
   "caption": "Check this out!"
 }
@@ -99,7 +132,7 @@ npm install @rinwllc/n8n-nodes-rinwllc
 {
   "resource": "template",
   "operation": "sendTemplate",
-  "to": "966565430200",
+  "to": "9665XXXXXXXX",
   "templateName": "hello_world",
   "languageCode": "en",
   "components": []
@@ -108,14 +141,13 @@ npm install @rinwllc/n8n-nodes-rinwllc
 
 ## About RINW Company
 
-**RINW Company** (شركة بي سي دي آر)
+**RINW Company**
 
 - **Website**: https://rinw.sa
 - **Email**: sales@rinw.sa
-- **Phone**: +966565430200
-- **Location**: Jeddah, Saudi Arabia
-- **CR Number**: 4030587068
-- **VAT Number**: 311728280700003
+- **Phone**: +966579315733
+- **Headquarters**: Makkah, Saudi Arabia
+- **Unified National Number**: 7055415660
 
 ## Support
 
@@ -126,11 +158,8 @@ For issues and questions:
 
 ## License
 
-MIT License - Copyright (c) 2025 RINW Company
+MIT License - Copyright (c) 2026 RINW Company
 
-## Version
-
-1.0.0 - Initial release
 
 ---
 

@@ -818,7 +818,7 @@ export class Rinwllc implements INodeType {
 				type: 'string',
 				default: '',
 				required: true,
-				placeholder: '966565430200',
+				placeholder: '9665XXXXXXXX',
 				description: 'Recipient phone number with country code (without + sign)',
 				displayOptions: {
 					show: {
@@ -851,7 +851,7 @@ export class Rinwllc implements INodeType {
 				type: 'string',
 				default: '',
 				required: true,
-				placeholder: '966565430200',
+				placeholder: '9665XXXXXXXX',
 				description: 'Recipient phone number with country code (without + sign)',
 				displayOptions: {
 					show: {
@@ -866,7 +866,7 @@ export class Rinwllc implements INodeType {
 				type: 'string',
 				default: '',
 				required: true,
-				placeholder: '966565430200',
+				placeholder: '9665XXXXXXXX',
 				description: 'User phone number to block/unblock',
 				displayOptions: {
 					show: {

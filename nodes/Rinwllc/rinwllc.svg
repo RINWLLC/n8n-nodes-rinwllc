@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300"><title>RINW Company</title><rect width="300" height="300" rx="48" fill="#ffffff"/><svg x="73.6" y="30" width="152.8" height="240" viewBox="862 418 1396 2192"><g transform="translate(0.000000,3072.000000) scale(0.100000,-0.100000)"
+<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny-ps" viewBox="0 0 3072 3072" width="3072" height="3072"><title>RINW</title><rect width="3072" height="3072" fill="#FFFFFF"/><g transform="translate(0.000000,3072.000000) scale(0.100000,-0.100000)"
 fill="#000000" stroke="none">
 <path d="M21280 26321 c-5 -11 -10 -27 -10 -35 0 -8 -6 -30 -14 -48 -8 -18
 -22 -53 -31 -78 -79 -210 -250 -476 -358 -558 -62 -46 -138 -96 -204 -133
@@ -101,4 +100,4 @@ c249 -63 428 -202 607 -474 93 -143 206 -387 193 -420 -8 -21 -171 -98 -292
 -20 -54 -62 -179 -72 -212 -20 -67 -30 -51 -104 162 -21 61 -57 161 -111 310
 -43 119 -107 303 -111 323 -3 12 -17 31 -31 42 -26 21 -29 22 -49 13z"/>
 </g>
-</svg></svg>
+</svg>

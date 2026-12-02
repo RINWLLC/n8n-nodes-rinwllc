@@ -92,14 +92,14 @@ After successful publication:
 ## API Integration
 
 This node integrates with **WhatsApp Cloud API** via:
-- Base URL: `https://graph.facebook.com/v21.0`
+- Base URL: `https://graph.facebook.com/v24.0` (the credential default)
 - Authentication: Bearer token
 - Messaging endpoint: `/messages`
 
 ## Support
 
 - **Email**: sales@rinw.sa
-- **Phone**: +966565430200
+- **Phone**: +966579315733
 - **Website**: https://rinw.sa
 - **GitHub**: https://github.com/RINWLLC/n8n-nodes-rinwllc
 
