@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - README: links to n8n use RINW Company's n8n partner link.
+- Operation names no longer repeat the resource (for example Template → "Create", not "Create Template"). Operation values are unchanged, so existing workflows keep working.
+- Icons have light and dark variants (the official RINW logo files, unchanged).
+
+### Fixed
+- The package passes n8n's community-package scan (`@n8n/scan-community-package`): item indexes on errors, paired items, `NodeApiError`, `usableAsTool`, password fields, sorted option lists.
+- Conversational automation: the prompts placeholder follows Meta's format (an array of strings).
 
 ## [3.1.1] - 2026-12-02
 
