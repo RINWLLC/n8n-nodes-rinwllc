@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.7] - 2026-12-02
+
+### Added
+- **RINW KPI → Form → Create Draft**: build a draft WhatsApp form from a description (title, language, screens and questions). Usable by an AI agent as a tool. Nothing is published or sent: the owner reviews and publishes the draft in the KPI platform.
+
 ## [3.1.6] - 2026-12-02
 
 Every request the RINW (WhatsApp) node sends was compared with Meta's current documentation.
@@ -264,6 +269,7 @@ For more information, visit:
 - **GitHub Repository**: https://github.com/RINWLLC/n8n-nodes-rinwllc
 - **Documentation**: https://rinw.sa
 
+[3.1.7]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.1.6...v3.1.7
 [3.1.6]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.1.5...v3.1.6
 [3.1.5]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.1.4...v3.1.5
 [3.1.4]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.1.3...v3.1.4

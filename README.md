@@ -37,7 +37,7 @@ npm install @rinwllc/n8n-nodes-rinwllc
 | Node | What it does |
 |---|---|
 | **RINW KPI Trigger** | Starts the workflow for each new response to the form you choose (checked on n8n's polling schedule). |
-| **RINW KPI → Form** | Get one form, or all your forms (status, number of responses, WhatsApp share link). |
+| **RINW KPI → Form** | Get one form, or all your forms (status, number of responses, WhatsApp share link). **Create Draft** builds a draft form from a description; nothing is published or sent until you publish it in the platform. |
 | **RINW KPI → Response** | Get one response, or a form's responses (optionally only those received after a given time). |
 | **RINW KPI → Review Application** | Set an application's status (new, under review, shortlisted, accepted, rejected) and note, and optionally tell the applicant on WhatsApp. |
 
@@ -51,6 +51,7 @@ The nodes use the RINW KPI API. Authenticate with `Authorization: Bearer <key>`.
 |---|---|
 | `GET /v1/me` | Checks the key |
 | `GET /v1/forms` | Your forms |
+| `POST /v1/forms` | Creates a draft form from `{title, lang, screens}` |
 | `GET /v1/forms/{id}` | One form |
 | `GET /v1/forms/{id}/responses?after=<response id>&since=<ms>&limit=<1-100>` | Responses oldest first: after a response (`after`), or received after a time (`since`) |
 | `GET /v1/responses/{id}` | One response |

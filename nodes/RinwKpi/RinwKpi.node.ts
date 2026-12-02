@@ -37,6 +37,7 @@ export class RinwKpi implements INodeType {
 				noDataExpression: true,
 				displayOptions: { show: { resource: ['form'] } },
 				options: [
+					{ name: 'Create Draft', value: 'createDraft', action: 'Create a draft form', description: 'Create a draft WhatsApp form from a description. Nothing is published or sent: the owner reviews and publishes it in the KPI platform.' },
 					{ name: 'Get', value: 'get', action: 'Get a form', description: 'Get one form' },
 					{ name: 'Get Many', value: 'getAll', action: 'Get many forms', description: 'Get many your forms' },
 				],
@@ -74,6 +75,36 @@ export class RinwKpi implements INodeType {
 				default: '',
 				description: 'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
 				displayOptions: { show: { resource: ['response'], operation: ['getAll'] } },
+			},
+			{
+				displayName: 'Title',
+				name: 'title',
+				type: 'string',
+				required: true,
+				default: '',
+				description: 'Name of the form in your list',
+				displayOptions: { show: { resource: ['form'], operation: ['createDraft'] } },
+			},
+			{
+				displayName: 'Language',
+				name: 'lang',
+				type: 'options',
+				options: [
+					{ name: 'Arabic', value: 'ar' },
+					{ name: 'English', value: 'en' },
+				],
+				default: 'ar',
+				description: 'Language of the form texts',
+				displayOptions: { show: { resource: ['form'], operation: ['createDraft'] } },
+			},
+			{
+				displayName: 'Screens (JSON)',
+				name: 'screens',
+				type: 'json',
+				required: true,
+				default: '[\n  {\n    "title": "Your visit",\n    "button": "Send",\n    "components": [\n      { "kind": "text", "text": "How was your visit today?" },\n      { "kind": "single_choice", "text": "Rating", "options": ["Excellent", "Good", "Poor"] },\n      { "kind": "paragraph", "text": "Comments", "required": false }\n    ]\n  }\n]',
+				description: '1 to 8 screens, each with a title, an optional button label and 1 to 8 components. Component kinds: heading, subheading, text, caption, short_answer, paragraph, date, single_choice, multiple_choice, dropdown. Question labels are short (20 characters; 30 for choices): put longer wording in a text component above the question.',
+				displayOptions: { show: { resource: ['form'], operation: ['createDraft'] } },
 			},
 			{
 				displayName: 'Return All',
@@ -153,6 +184,13 @@ export class RinwKpi implements INodeType {
 				let result: IDataObject | IDataObject[];
 				if (resource === 'form' && operation === 'getAll') {
 					result = (await kpiRequest.call(this, 'GET', '/forms')).data;
+				} else if (resource === 'form' && operation === 'createDraft') {
+					const screensValue = this.getNodeParameter('screens', i) as string | IDataObject[];
+					result = await kpiRequest.call(this, 'POST', '/forms', undefined, {
+						title: this.getNodeParameter('title', i) as string,
+						lang: this.getNodeParameter('lang', i) as string,
+						screens: typeof screensValue === 'string' ? JSON.parse(screensValue) : screensValue,
+					});
 				} else if (resource === 'form') {
 					result = await kpiRequest.call(this, 'GET', `/forms/${encodeURIComponent(this.getNodeParameter('formId', i) as string)}`);
 				} else if (operation === 'getAll') {
