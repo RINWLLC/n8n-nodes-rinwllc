@@ -1,25 +1,25 @@
 {
-  "name": "n8n-nodes-bcdrllc",
-  "version": "2.0.4",
-  "description": "BCDR Company - Cloud API integration for n8n. Send messages, media, templates, and manage business communications",
+  "name": "@rinwllc/n8n-nodes-rinwllc",
+  "version": "3.0.0",
+  "description": "RINW Company - WhatsApp Cloud API integration for n8n. Send messages, media, templates, and manage business communications",
   "keywords": [
     "n8n-community-node-package",
-    "bcdr-company",
-    "bcdrllc",
+    "rinw-company",
+    "rinwllc",
     "messaging",
     "business-communications",
     "cloud-api",
     "saudi-arabia"
   ],
   "license": "MIT",
-  "homepage": "https://bcdr.sa",
+  "homepage": "https://rinw.sa",
   "author": {
-    "name": "BCDR Company",
-    "email": "sales@bcdr.sa"
+    "name": "RINW Company",
+    "email": "sales@rinw.sa"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/BCDRLLC/n8n-nodes-bcdrllc.git"
+    "url": "git+https://github.com/RINWLLC/n8n-nodes-rinwllc.git"
   },
   "main": "dist/index.js",
   "scripts": {
@@ -34,19 +34,26 @@
   "n8n": {
     "n8nNodesApiVersion": 1,
     "credentials": [
-      "dist/credentials/BcdrllcApi.credentials.js"
+      "dist/credentials/RinwllcApi.credentials.js"
     ],
     "nodes": [
-      "dist/nodes/Bcdrllc/Bcdrllc.node.js",
-      "dist/nodes/BcdrllcTrigger/BcdrllcTrigger.node.js",
-      "dist/nodes/BcdrllcFlowTrigger/BcdrllcFlowTrigger.node.js"
+      "dist/nodes/Rinwllc/Rinwllc.node.js",
+      "dist/nodes/RinwllcTrigger/RinwllcTrigger.node.js",
+      "dist/nodes/RinwllcFlowTrigger/RinwllcFlowTrigger.node.js"
     ]
   },
   "devDependencies": {
     "@types/node": "^25.0.3",
-    "typescript": "^5.0.0"
+    "typescript": "~5.9.3"
   },
   "peerDependencies": {
     "n8n-workflow": "*"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "bugs": {
+    "url": "https://github.com/RINWLLC/n8n-nodes-rinwllc/issues"
   }
 }

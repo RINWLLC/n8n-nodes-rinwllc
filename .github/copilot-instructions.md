@@ -1,7 +1,7 @@
-# Copilot Instructions for n8n-nodes-bcdrllc
+# Copilot Instructions for @rinwllc/n8n-nodes-rinwllc
 
 ## Project Overview
-This is an n8n community nodes package for BCDR LLC integrations. Follow n8n's best practices for node development.
+This is an n8n community nodes package for RINW LLC integrations. Follow n8n's best practices for node development.
 
 ## Code Review Guidelines
 

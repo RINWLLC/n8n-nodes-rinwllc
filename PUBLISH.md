@@ -1,22 +1,22 @@
-# Publishing n8n-nodes-bcdrllc to NPM
+# Publishing @rinwllc/n8n-nodes-rinwllc to NPM
 
 ## Pre-Publishing Checklist
 
-✅ All files created with **Bcdrllc** branding only
+✅ All files created with **Rinwllc** branding only
 ✅ No mentions of "pywa" in any files
-✅ BCDR Company information included
+✅ RINW Company information included
 ✅ MIT License applied
 
 ## Project Structure
 
 ```
-n8n-nodes-bcdrllc/
+@rinwllc/n8n-nodes-rinwllc/
 ├── credentials/
-│   └── BcdrllcApi.credentials.ts    # API credentials configuration
+│   └── RinwllcApi.credentials.ts    # API credentials configuration
 ├── nodes/
-│   └── Bcdrllc/
-│       ├── Bcdrllc.node.ts          # Main node implementation
-│       └── bcdrllc.svg              # Node icon
+│   └── Rinwllc/
+│       ├── Rinwllc.node.ts          # Main node implementation
+│       └── rinwllc.svg              # Node icon
 ├── package.json                      # NPM package configuration
 ├── tsconfig.json                     # TypeScript configuration
 ├── README.md                         # Documentation
@@ -29,7 +29,7 @@ n8n-nodes-bcdrllc/
 ### 1. Install Dependencies
 
 ```bash
-cd /home/bcdr/Public/n8n-nodes-bcdrllc
+cd n8n-nodes-rinwllc
 npm install
 ```
 
@@ -48,7 +48,7 @@ Link the package locally to test in your n8n instance:
 ```bash
 npm link
 cd ~/.n8n/custom
-npm link n8n-nodes-bcdrllc
+npm link @rinwllc/n8n-nodes-rinwllc
 ```
 
 ### 4. Login to NPM
@@ -63,15 +63,15 @@ npm login
 npm publish
 ```
 
-The package will be available at: **https://www.npmjs.com/package/n8n-nodes-bcdrllc**
+The package will be available at: **https://www.npmjs.com/package/@rinwllc/n8n-nodes-rinwllc**
 
 ## Post-Publishing
 
 After successful publication:
 
-1. ✅ Package available at: https://www.npmjs.com/package/n8n-nodes-bcdrllc
+1. ✅ Package available at: https://www.npmjs.com/package/@rinwllc/n8n-nodes-rinwllc
 2. ✅ Users can install via n8n Community Nodes
-3. ✅ Users can install via `npm install n8n-nodes-bcdrllc`
+3. ✅ Users can install via `npm install @rinwllc/n8n-nodes-rinwllc`
 
 ## Features Included
 
@@ -98,11 +98,11 @@ This node integrates with **WhatsApp Cloud API** via:
 
 ## Support
 
-- **Email**: sales@bcdr.sa
+- **Email**: sales@rinw.sa
 - **Phone**: +966565430200
-- **Website**: https://bcdr.sa
-- **GitHub**: https://github.com/BCDRLLC/n8n-nodes-bcdrllc
+- **Website**: https://rinw.sa
+- **GitHub**: https://github.com/RINWLLC/n8n-nodes-rinwllc
 
 ---
 
-**BCDR Company ® - Built with ❤️ in Saudi Arabia**
+**RINW Company ® - Built with ❤️ in Saudi Arabia**

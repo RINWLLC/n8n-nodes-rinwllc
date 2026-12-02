@@ -9,23 +9,23 @@ import {
 	NodeOperationError,
 } from 'n8n-workflow';
 
-export class Bcdrllc implements INodeType {
+export class Rinwllc implements INodeType {
 	description: INodeTypeDescription = {
-		displayName: 'BCDR Cloud API',
-		name: 'bcdrllc',
-		icon: 'file:bcdrllc.svg',
+		displayName: 'RINW Cloud API',
+		name: 'rinwllc',
+		icon: 'file:rinwllc.svg',
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
-		description: 'BCDR Company Cloud API integration for business communications',
+		description: 'RINW Company Cloud API integration for business communications',
 		defaults: {
-			name: 'BCDR Cloud API',
+			name: 'RINW Cloud API',
 		},
 		inputs: [NodeConnectionTypes.Main],
 		outputs: [NodeConnectionTypes.Main],
 		credentials: [
 			{
-				name: 'bcdrllcApi',
+				name: 'rinwllcApi',
 				required: true,
 			},
 		],
@@ -2978,7 +2978,7 @@ export class Bcdrllc implements INodeType {
 	async execute(this: IExecuteFunctions): Promise<INodeExecutionData[][]> {
 		const items = this.getInputData();
 		const returnData: INodeExecutionData[] = [];
-		const credentials = await this.getCredentials('bcdrllcApi');
+		const credentials = await this.getCredentials('rinwllcApi');
 
 		const apiVersion = credentials.apiVersion || 'v24.0';
 		const phoneNumberId = credentials.phoneNumberId;
@@ -3211,7 +3211,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							requestOptions,
 						);
 					} else if (operation === 'markAsRead') {
@@ -3256,7 +3256,7 @@ export class Bcdrllc implements INodeType {
 						// Marketing messages use different endpoint - make request immediately
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${phoneNumberId}/marketing_messages`,
@@ -3337,7 +3337,7 @@ export class Bcdrllc implements INodeType {
 
 					responseData = await this.helpers.httpRequestWithAuthentication.call(
 						this,
-						'bcdrllcApi',
+						'rinwllcApi',
 						{
 							method: 'POST',
 							url: `${baseUrl}/${phoneNumberId}/messages`,
@@ -3398,7 +3398,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${phoneNumberId}/messages`,
@@ -3414,7 +3414,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${phoneNumberId}/media`,
@@ -3437,7 +3437,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'GET',
 								url: `${baseUrl}/${mediaId}`,
@@ -3450,7 +3450,7 @@ export class Bcdrllc implements INodeType {
 						// First get the media URL
 						const mediaUrlResponse = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'GET',
 								url: `${baseUrl}/${mediaId}`,
@@ -3462,7 +3462,7 @@ export class Bcdrllc implements INodeType {
 						const downloadUrl = mediaUrlResponse.url;
 						const binaryData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'GET',
 								url: downloadUrl,
@@ -3480,7 +3480,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'DELETE',
 								url: `${baseUrl}/${mediaId}`,
@@ -3495,7 +3495,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${appId}/uploads?file_name=${encodeURIComponent(fileName)}&file_length=${fileLength}&file_type=${encodeURIComponent(fileType)}`,
@@ -3512,7 +3512,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${uploadSessionId}`,
@@ -3529,7 +3529,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'GET',
 								url: `${baseUrl}/${uploadSessionId}`,
@@ -3599,7 +3599,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${phoneNumberId}/messages`,
@@ -3614,7 +3614,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'GET',
 								url: `${baseUrl}/${businessAccountId}/message_templates`,
@@ -3626,7 +3626,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'GET',
 								url: `${baseUrl}/${templateId}`,
@@ -3643,7 +3643,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${businessAccountId}/message_templates`,
@@ -3660,7 +3660,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'DELETE',
 								url: `${baseUrl}/${businessAccountId}/message_templates`,
@@ -3675,7 +3675,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${updateTemplateId}`,
@@ -3688,7 +3688,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${unpauseTemplateId}/unpause`,
@@ -3703,7 +3703,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'GET',
 								url: `${baseUrl}/${templateId1}`,
@@ -3724,7 +3724,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${businessAccountId}/upsert_message_templates`,
@@ -3742,7 +3742,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${businessAccountId}/migrate_message_templates`,
@@ -3763,7 +3763,7 @@ export class Bcdrllc implements INodeType {
 					if (operation === 'getProfile') {
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'GET',
 								url: `${baseUrl}/${phoneNumberId}/whatsapp_business_profile`,
@@ -3791,7 +3791,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${phoneNumberId}/whatsapp_business_profile`,
@@ -3808,7 +3808,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'GET',
 								url: `${baseUrl}/${businessAccountId}`,
@@ -3827,7 +3827,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${phoneNumberId}/whatsapp_business_profile`,
@@ -3838,7 +3838,7 @@ export class Bcdrllc implements INodeType {
 					} else if (operation === 'getCommerceSettings') {
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'GET',
 								url: `${baseUrl}/${phoneNumberId}/whatsapp_commerce_settings`,
@@ -3859,7 +3859,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${phoneNumberId}/whatsapp_commerce_settings`,
@@ -3870,7 +3870,7 @@ export class Bcdrllc implements INodeType {
 					} else if (operation === 'getBusinessPublicKey') {
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'GET',
 								url: `${baseUrl}/${phoneNumberId}/whatsapp_business_encryption`,
@@ -3882,7 +3882,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${businessAccountId}/client_whatsapp_business_public_key`,
@@ -3902,7 +3902,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${businessAccountId}/subscribed_apps`,
@@ -3920,7 +3920,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'DELETE',
 								url: `${baseUrl}/${businessAccountId}/subscribed_apps`,
@@ -3934,7 +3934,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'GET',
 								url: `${baseUrl}/${businessAccountId}/subscribed_apps`,
@@ -3955,7 +3955,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'GET',
 								url: `${baseUrl}/${businessAccountId}/phone_numbers`,
@@ -3965,7 +3965,7 @@ export class Bcdrllc implements INodeType {
 					} else if (operation === 'getPhoneNumber') {
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'GET',
 								url: `${baseUrl}/${phoneNumberId}`,
@@ -3977,7 +3977,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${phoneNumberId}/register`,
@@ -3991,7 +3991,7 @@ export class Bcdrllc implements INodeType {
 					} else if (operation === 'deregisterPhone') {
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${phoneNumberId}/deregister`,
@@ -4001,7 +4001,7 @@ export class Bcdrllc implements INodeType {
 					} else if (operation === 'getPhoneSettings') {
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'GET',
 								url: `${baseUrl}/${phoneNumberId}/whatsapp_business_profile`,
@@ -4014,7 +4014,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${phoneNumberId}/whatsapp_business_profile`,
@@ -4027,7 +4027,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${phoneNumberId}`,
@@ -4049,7 +4049,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${phoneNumberId}/conversational_automation`,
@@ -4063,7 +4063,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${phoneNumberId}/subscribed_apps`,
@@ -4077,7 +4077,7 @@ export class Bcdrllc implements INodeType {
 					} else if (operation === 'deletePhoneWebhookUrl') {
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'DELETE',
 								url: `${baseUrl}/${phoneNumberId}/subscribed_apps`,
@@ -4098,7 +4098,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'GET',
 								url: `${baseUrl}/${businessAccountId}/flows`,
@@ -4110,7 +4110,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'GET',
 								url: `${baseUrl}/${flowId}`,
@@ -4127,7 +4127,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${businessAccountId}/flows`,
@@ -4144,7 +4144,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${flowId}`,
@@ -4157,7 +4157,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${flowId}/publish`,
@@ -4169,7 +4169,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'DELETE',
 								url: `${baseUrl}/${flowId}`,
@@ -4181,7 +4181,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${flowId}/deprecate`,
@@ -4195,7 +4195,7 @@ export class Bcdrllc implements INodeType {
 						// WhatsApp requires Flow JSON to be uploaded as multipart/form-data
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${flowId}/assets`,
@@ -4230,7 +4230,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'GET',
 								url: `${baseUrl}/${metricsFlowId}/metrics`,
@@ -4243,7 +4243,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'GET',
 								url: `${baseUrl}/${assetsFlowId}/assets?fields=name,asset_type,download_url`,
@@ -4260,7 +4260,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${businessAccountId}/migrate_flows`,
@@ -4313,7 +4313,7 @@ export class Bcdrllc implements INodeType {
 						// First, exchange data with the Flow
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${exchangeFlowId}/data_exchange`,
@@ -4363,7 +4363,7 @@ export class Bcdrllc implements INodeType {
 							// Send the Flow message
 							const messageResponse = await this.helpers.httpRequestWithAuthentication.call(
 								this,
-								'bcdrllcApi',
+								'rinwllcApi',
 								{
 									method: 'POST',
 									url: `${baseUrl}/${phoneNumberId}/messages`,
@@ -4392,7 +4392,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${phoneNumberId}/calls`,
@@ -4425,7 +4425,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${phoneNumberId}/calls`,
@@ -4438,7 +4438,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${phoneNumberId}/calls`,
@@ -4466,7 +4466,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${phoneNumberId}/calls`,
@@ -4479,7 +4479,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${phoneNumberId}/calls`,
@@ -4496,7 +4496,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${phoneNumberId}/calls`,
@@ -4511,7 +4511,7 @@ export class Bcdrllc implements INodeType {
 					} else if (operation === 'getCallPermissions') {
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'GET',
 								url: `${baseUrl}/${phoneNumberId}/whatsapp_business_call_permissions`,
@@ -4531,7 +4531,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${phoneNumberId}/message_qrdls`,
@@ -4545,7 +4545,7 @@ export class Bcdrllc implements INodeType {
 					} else if (operation === 'getQrCodes') {
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'GET',
 								url: `${baseUrl}/${phoneNumberId}/message_qrdls`,
@@ -4557,7 +4557,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'GET',
 								url: `${baseUrl}/${phoneNumberId}/message_qrdls/${qrCode}`,
@@ -4570,7 +4570,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${phoneNumberId}/message_qrdls`,
@@ -4586,7 +4586,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'DELETE',
 								url: `${baseUrl}/${phoneNumberId}/message_qrdls/${qrCode}`,
@@ -4605,7 +4605,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'POST',
 								url: `${baseUrl}/${phoneNumberId}/block_users`,
@@ -4621,7 +4621,7 @@ export class Bcdrllc implements INodeType {
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'DELETE',
 								url: `${baseUrl}/${phoneNumberId}/block_users`,
@@ -4635,7 +4635,7 @@ export class Bcdrllc implements INodeType {
 					} else if (operation === 'getBlockedUsers') {
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
-							'bcdrllcApi',
+							'rinwllcApi',
 							{
 								method: 'GET',
 								url: `${baseUrl}/${phoneNumberId}/block_users`,
@@ -4653,7 +4653,7 @@ export class Bcdrllc implements INodeType {
 						const appId = credentials.appId as string;
 						const appSecret = credentials.appSecret as string;
 
-						responseData = await this.helpers.httpRequestWithAuthentication.call(this, 'bcdrllcApi', {
+						responseData = await this.helpers.httpRequestWithAuthentication.call(this, 'rinwllcApi', {
 							method: 'POST',
 							url: `https://graph.facebook.com/${apiVersion}/oauth/access_token`,
 							body: {
@@ -4670,7 +4670,7 @@ export class Bcdrllc implements INodeType {
 						const verifyToken = this.getNodeParameter('systemVerifyToken', i) as string;
 						const fields = this.getNodeParameter('subscriptionFields', i) as string;
 
-						responseData = await this.helpers.httpRequestWithAuthentication.call(this, 'bcdrllcApi', {
+						responseData = await this.helpers.httpRequestWithAuthentication.call(this, 'rinwllcApi', {
 							method: 'POST',
 							url: `https://graph.facebook.com/${apiVersion}/${appId}/subscriptions`,
 							body: {

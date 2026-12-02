@@ -2,10 +2,10 @@ const fs = require('fs');
 const path = require('path');
 
 const iconMappings = [
-	['credentials/bcdrllcApi.svg', 'dist/credentials/bcdrllcApi.svg'],
-	['nodes/Bcdrllc/bcdrllc.svg', 'dist/nodes/Bcdrllc/bcdrllc.svg'],
-	['nodes/BcdrllcTrigger/bcdrllcTrigger.svg', 'dist/nodes/BcdrllcTrigger/bcdrllcTrigger.svg'],
-	['nodes/BcdrllcFlowTrigger/bcdrllcFlowTrigger.svg', 'dist/nodes/BcdrllcFlowTrigger/bcdrllcFlowTrigger.svg'],
+	['credentials/rinwllcApi.svg', 'dist/credentials/rinwllcApi.svg'],
+	['nodes/Rinwllc/rinwllc.svg', 'dist/nodes/Rinwllc/rinwllc.svg'],
+	['nodes/RinwllcTrigger/rinwllcTrigger.svg', 'dist/nodes/RinwllcTrigger/rinwllcTrigger.svg'],
+	['nodes/RinwllcFlowTrigger/rinwllcFlowTrigger.svg', 'dist/nodes/RinwllcFlowTrigger/rinwllcFlowTrigger.svg'],
 ];
 
 for (const [source, destination] of iconMappings) {

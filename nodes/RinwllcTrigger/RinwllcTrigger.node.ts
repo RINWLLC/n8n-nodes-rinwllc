@@ -12,23 +12,23 @@ import {
 
 import * as crypto from 'crypto';
 
-export class BcdrllcTrigger implements INodeType {
+export class RinwllcTrigger implements INodeType {
 	description: INodeTypeDescription = {
-		displayName: 'BCDR Webhook Trigger',
-		name: 'bcdrllcTrigger',
-		icon: 'file:bcdrllcTrigger.svg',
+		displayName: 'RINW Webhook Trigger',
+		name: 'rinwllcTrigger',
+		icon: 'file:rinwllcTrigger.svg',
 		group: ['trigger'],
 		version: 1,
 		subtitle: 'WhatsApp Cloud API',
 		description: 'Receive WhatsApp webhook updates (messages, statuses, etc.)',
 		defaults: {
-			name: 'BCDR Webhook',
+			name: 'RINW Webhook',
 		},
 		inputs: [],
 		outputs: [NodeConnectionTypes.Main],
 		credentials: [
 			{
-				name: 'bcdrllcApi',
+				name: 'rinwllcApi',
 				required: true,
 			},
 		],
@@ -82,7 +82,7 @@ export class BcdrllcTrigger implements INodeType {
 
 	async webhook(this: IWebhookFunctions): Promise<IWebhookResponseData> {
 		const req = this.getRequestObject();
-		const credentials = (await this.getCredentials('bcdrllcApi')) as ICredentialDataDecryptedObject;
+		const credentials = (await this.getCredentials('rinwllcApi')) as ICredentialDataDecryptedObject;
 		const verifyToken = this.getNodeParameter('verifyToken') as string;
 		const validateSignature = this.getNodeParameter('validateSignature') as boolean;
 		const filterUpdates = this.getNodeParameter('filterUpdates') as boolean;
