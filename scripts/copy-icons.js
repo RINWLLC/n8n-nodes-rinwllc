@@ -6,6 +6,9 @@ const iconMappings = [
 	['nodes/Rinwllc/rinwllc.svg', 'dist/nodes/Rinwllc/rinwllc.svg'],
 	['nodes/RinwllcTrigger/rinwllcTrigger.svg', 'dist/nodes/RinwllcTrigger/rinwllcTrigger.svg'],
 	['nodes/RinwllcFlowTrigger/rinwllcFlowTrigger.svg', 'dist/nodes/RinwllcFlowTrigger/rinwllcFlowTrigger.svg'],
+	['credentials/rinwKpiApi.svg', 'dist/credentials/rinwKpiApi.svg'],
+	['nodes/RinwKpi/rinwKpi.svg', 'dist/nodes/RinwKpi/rinwKpi.svg'],
+	['nodes/RinwKpiTrigger/rinwKpiTrigger.svg', 'dist/nodes/RinwKpiTrigger/rinwKpiTrigger.svg'],
 ];
 
 for (const [source, destination] of iconMappings) {

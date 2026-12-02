@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.0] - 2026-12-02
+
+### Added
+- **RINW KPI** node and **RINW KPI Trigger**, with **RINW KPI API** credentials: connect n8n to the KPI platform by RINW Company (api.rinw.sa). Read forms and responses, start a workflow on every new response, review applications.
+
+### Fixed
+- Icons are now the official RINW logo file, copied unchanged.
+- Company details and copyright year in the README, licence and publishing notes now follow RINW Company's official records; example phone numbers are placeholders.
+
 ## [3.0.0] - 2026-12-02
 
 ### Changed (breaking)
@@ -196,6 +205,7 @@ For more information, visit:
 - **GitHub Repository**: https://github.com/RINWLLC/n8n-nodes-rinwllc
 - **Documentation**: https://rinw.sa
 
+[3.1.0]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.0.0...v3.1.0
 [3.0.0]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v2.0.4...v3.0.0
 [2.0.0]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/RINWLLC/n8n-nodes-rinwllc/releases/tag/v1.0.0
