@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.5] - 2026-12-02
+
+### Fixed
+- Conversational automation: ice breaker prompts can be removed again. **Clear Prompts** sends an empty list, and a saved JSON value of `[]` is sent as written. Leaving Prompts empty keeps them unchanged.
+
 ## [3.1.4] - 2026-12-02
 
 ### Fixed
@@ -240,6 +245,7 @@ For more information, visit:
 - **GitHub Repository**: https://github.com/RINWLLC/n8n-nodes-rinwllc
 - **Documentation**: https://rinw.sa
 
+[3.1.5]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.1.4...v3.1.5
 [3.1.4]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.1.3...v3.1.4
 [3.1.3]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.1.2...v3.1.3
 [3.1.2]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.1.1...v3.1.2

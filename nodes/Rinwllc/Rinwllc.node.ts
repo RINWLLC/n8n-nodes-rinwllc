@@ -2309,6 +2309,19 @@ export class Rinwllc implements INodeType {
 				placeholder: 'Help me get started',
 			},
 			{
+				displayName: 'Clear Prompts',
+				name: 'clearPrompts',
+				type: 'boolean',
+				displayOptions: {
+					show: {
+						resource: ['phoneNumber'],
+						operation: ['updateConversationalAutomation'],
+					},
+				},
+				default: false,
+				description: 'Whether to remove all existing ice breaker prompts. Leave off and leave Prompts empty to keep them unchanged.',
+			},
+			{
 				displayName: 'Commands',
 				name: 'commands',
 				type: 'string',
@@ -4168,12 +4181,18 @@ export class Rinwllc implements INodeType {
 					} else if (operation === 'updateConversationalAutomation') {
 						const enableWelcome = this.getNodeParameter('enableWelcomeMessage', i, false) as boolean;
 						const promptsValue = this.getNodeParameter('prompts', i, []) as string[] | string;
-						const prompts = typeof promptsValue === 'string' ? (promptsValue ? JSON.parse(promptsValue) : []) : promptsValue.filter((x) => x);
+						const clearPrompts = this.getNodeParameter('clearPrompts', i, false) as boolean;
+						// A saved JSON text (workflows from before 3.1.4) is sent as written, including an empty list.
+						const prompts: string[] | undefined = clearPrompts
+							? []
+							: typeof promptsValue === 'string'
+								? (promptsValue ? JSON.parse(promptsValue) : undefined)
+								: promptsValue.filter((x) => x).length > 0 ? promptsValue.filter((x) => x) : undefined;
 						const commands = this.getNodeParameter('commands', i, '') as string;
 
 						const body: any = {};
 						if (enableWelcome !== null) body.enable_welcome_message = enableWelcome;
-						if (prompts.length > 0) body.prompts = prompts;
+						if (prompts !== undefined) body.prompts = prompts;
 						if (commands) body.commands = commands;
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
