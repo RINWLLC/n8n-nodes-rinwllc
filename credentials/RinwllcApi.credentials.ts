@@ -9,7 +9,7 @@ import {
 export class RinwllcApi implements ICredentialType {
 	name = 'rinwllcApi';
 	displayName = 'RINW Cloud API';
-	icon: Icon = 'file:rinwllcApi.svg';
+	icon: Icon = { light: 'file:rinwllcApi.svg', dark: 'file:rinwllcApi.dark.svg' };
 	documentationUrl = 'https://github.com/RINWLLC/n8n-nodes-rinwllc#readme';
 	properties: INodeProperties[] = [
 		{

@@ -13,7 +13,7 @@ export class Rinwllc implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'RINW Cloud API',
 		name: 'rinwllc',
-		icon: 'file:rinwllc.svg',
+		icon: { light: 'file:rinwllc.svg', dark: 'file:rinwllc.dark.svg' },
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
@@ -141,7 +141,7 @@ export class Rinwllc implements INodeType {
 						name: 'Send Flow',
 						value: 'sendFlow',
 						description: 'Send an interactive Flow message',
-						action: 'Send a Flow message',
+						action: 'Send a flow message',
 					},
 					{
 						name: 'Send Interactive Buttons',
@@ -226,13 +226,13 @@ export class Rinwllc implements INodeType {
 						action: 'Create upload session',
 					},
 					{
-						name: 'Delete Media',
+						name: 'Delete',
 						value: 'deleteMedia',
 						description: 'Delete uploaded media',
 						action: 'Delete media',
 					},
 					{
-						name: 'Download Media',
+						name: 'Download',
 						value: 'downloadMedia',
 						description: 'Download media file',
 						action: 'Download media',
@@ -286,17 +286,17 @@ export class Rinwllc implements INodeType {
 						action: 'Send a voice message',
 					},
 					{
+						name: 'Upload',
+						value: 'uploadMedia',
+						description: 'Upload media to get a media ID',
+						action: 'Upload media',
+					},
+					{
 						name: 'Upload File to Session',
 						value: 'uploadFileToSession',
 						description: 'Upload file chunks to upload session',
 						action: 'Upload file to session',
 					},
-					{
-						name: 'Upload Media',
-						value: 'uploadMedia',
-						description: 'Upload media to get a media ID',
-						action: 'Upload media',
-					}
 				],
 				default: 'sendImage',
 			},
@@ -316,55 +316,55 @@ export class Rinwllc implements INodeType {
 				},
 				options: [
 					{
-						name: 'Compare Templates',
+						name: 'Compare',
 						value: 'compareTemplates',
 						description: 'Compare performance of two templates',
 						action: 'Compare templates',
 					},
 					{
-						name: 'Create Template',
+						name: 'Create',
 						value: 'createTemplate',
 						description: 'Create a new message template',
 						action: 'Create template',
 					},
 					{
-						name: 'Delete Template',
+						name: 'Delete',
 						value: 'deleteTemplate',
 						description: 'Delete a message template',
 						action: 'Delete template',
 					},
 					{
-						name: 'Get Template',
+						name: 'Get',
 						value: 'getTemplate',
 						description: 'Get a specific template by ID',
 						action: 'Get template',
 					},
 					{
-						name: 'Get Templates',
+						name: 'Get Many',
 						value: 'getTemplates',
 						description: 'Get all message templates',
 						action: 'Get templates',
 					},
 					{
-						name: 'Migrate Templates',
+						name: 'Migrate',
 						value: 'migrateTemplates',
 						description: 'Migrate templates between WABAs',
 						action: 'Migrate templates',
 					},
 					{
-						name: 'Send Template',
+						name: 'Send',
 						value: 'sendTemplate',
 						description: 'Send a template message',
 						action: 'Send a template message',
 					},
 					{
-						name: 'Unpause Template',
+						name: 'Unpause',
 						value: 'unpauseTemplate',
 						description: 'Unpause a previously paused template',
 						action: 'Unpause template',
 					},
 					{
-						name: 'Update Template',
+						name: 'Update',
 						value: 'updateTemplate',
 						description: 'Update an existing template',
 						action: 'Update template',
@@ -414,7 +414,6 @@ export class Rinwllc implements INodeType {
 					{
 						name: 'Get Commerce Settings',
 						value: 'getCommerceSettings',
-						description: 'Get commerce settings',
 						action: 'Get commerce settings',
 					},
 					{
@@ -444,7 +443,6 @@ export class Rinwllc implements INodeType {
 					{
 						name: 'Update Commerce Settings',
 						value: 'updateCommerceSettings',
-						description: 'Update commerce settings',
 						action: 'Update commerce settings',
 					},
 					{
@@ -490,13 +488,13 @@ export class Rinwllc implements INodeType {
 						action: 'Deregister phone number',
 					},
 					{
-						name: 'Get Phone Number',
+						name: 'Get',
 						value: 'getPhoneNumber',
 						description: 'Get details of a specific phone number',
 						action: 'Get phone number',
 					},
 					{
-						name: 'Get Phone Numbers',
+						name: 'Get Many',
 						value: 'getPhoneNumbers',
 						description: 'Get all business phone numbers',
 						action: 'Get phone numbers',
@@ -556,19 +554,19 @@ export class Rinwllc implements INodeType {
 				},
 				options: [
 					{
-						name: 'Create Flow',
+						name: 'Create',
 						value: 'createFlow',
 						description: 'Create a new flow',
 						action: 'Create flow',
 					},
 					{
-						name: 'Delete Flow',
+						name: 'Delete',
 						value: 'deleteFlow',
 						description: 'Delete a flow',
 						action: 'Delete flow',
 					},
 					{
-						name: 'Deprecate Flow',
+						name: 'Deprecate',
 						value: 'deprecateFlow',
 						description: 'Deprecate a flow',
 						action: 'Deprecate flow',
@@ -586,7 +584,7 @@ export class Rinwllc implements INodeType {
 						action: 'Generate flow template',
 					},
 					{
-						name: 'Get Flow',
+						name: 'Get',
 						value: 'getFlow',
 						description: 'Get a specific flow',
 						action: 'Get flow',
@@ -594,7 +592,6 @@ export class Rinwllc implements INodeType {
 					{
 						name: 'Get Flow Assets',
 						value: 'getFlowAssets',
-						description: 'Get flow assets',
 						action: 'Get flow assets',
 					},
 					{
@@ -604,19 +601,19 @@ export class Rinwllc implements INodeType {
 						action: 'Get flow metrics',
 					},
 					{
-						name: 'Get Flows',
+						name: 'Get Many',
 						value: 'getFlows',
 						description: 'Get all flows',
 						action: 'Get flows',
 					},
 					{
-						name: 'Migrate Flows',
+						name: 'Migrate',
 						value: 'migrateFlows',
 						description: 'Migrate flows between WABAs',
 						action: 'Migrate flows',
 					},
 					{
-						name: 'Publish Flow',
+						name: 'Publish',
 						value: 'publishFlow',
 						description: 'Publish a flow',
 						action: 'Publish flow',
@@ -630,7 +627,6 @@ export class Rinwllc implements INodeType {
 					{
 						name: 'Update Flow Metadata',
 						value: 'updateFlow',
-						description: 'Update flow metadata',
 						action: 'Update flow metadata',
 					}
 				],
@@ -650,13 +646,13 @@ export class Rinwllc implements INodeType {
 				},
 				options: [
 					{
-						name: 'Accept Call',
+						name: 'Accept',
 						value: 'acceptCall',
 						description: 'Accept an incoming call',
 						action: 'Accept call',
 					},
 					{
-						name: 'End Call',
+						name: 'End',
 						value: 'endCall',
 						description: 'End an active call',
 						action: 'End call',
@@ -668,25 +664,25 @@ export class Rinwllc implements INodeType {
 						action: 'Get call permissions',
 					},
 					{
-						name: 'Initiate Call',
+						name: 'Initiate',
 						value: 'initiateCall',
 						description: 'Initiate a voice/video call',
 						action: 'Initiate call',
 					},
 					{
-						name: 'Pre-Accept Call',
+						name: 'Pre-Accept',
 						value: 'preAcceptCall',
 						description: 'Pre-accept an incoming call before fully accepting',
-						action: 'Pre-accept call',
+						action: 'Pre accept call',
 					},
 					{
-						name: 'Reject Call',
+						name: 'Reject',
 						value: 'rejectCall',
 						description: 'Reject an incoming call',
 						action: 'Reject call',
 					},
 					{
-						name: 'Terminate Call',
+						name: 'Terminate',
 						value: 'terminateCall',
 						description: 'Terminate an ongoing call',
 						action: 'Terminate call',
@@ -710,31 +706,31 @@ export class Rinwllc implements INodeType {
 				},
 				options: [
 					{
-						name: 'Create QR Code',
+						name: 'Create',
 						value: 'createQrCode',
 						description: 'Create a new QR code',
 						action: 'Create QR code',
 					},
 					{
-						name: 'Delete QR Code',
+						name: 'Delete',
 						value: 'deleteQrCode',
 						description: 'Delete a QR code',
 						action: 'Delete QR code',
 					},
 					{
-						name: 'Get QR Code',
+						name: 'Get',
 						value: 'getQrCode',
 						description: 'Get a specific QR code',
 						action: 'Get QR code',
 					},
 					{
-						name: 'Get QR Codes',
+						name: 'Get Many',
 						value: 'getQrCodes',
 						description: 'Get all QR codes',
 						action: 'Get QR codes',
 					},
 					{
-						name: 'Update QR Code',
+						name: 'Update',
 						value: 'updateQrCode',
 						description: 'Update a QR code',
 						action: 'Update QR code',
@@ -758,7 +754,7 @@ export class Rinwllc implements INodeType {
 				},
 				options: [
 					{
-						name: 'Block User',
+						name: 'Block',
 						value: 'blockUser',
 						description: 'Block a user from sending messages',
 						action: 'Block user',
@@ -770,7 +766,7 @@ export class Rinwllc implements INodeType {
 						action: 'Get blocked users',
 					},
 					{
-						name: 'Unblock User',
+						name: 'Unblock',
 						value: 'unblockUser',
 						description: 'Unblock a previously blocked user',
 						action: 'Unblock user',
@@ -1313,6 +1309,19 @@ export class Rinwllc implements INodeType {
 						displayName: 'Contact',
 						values: [
 							{
+								displayName: 'Company',
+								name: 'company',
+								type: 'string',
+								default: '',
+							},
+							{
+								displayName: 'Email',
+								name: 'email',
+								type: 'string',
+								placeholder: 'name@email.com',
+								default: '',
+							},
+							{
 								displayName: 'First Name',
 								name: 'firstName',
 								type: 'string',
@@ -1332,18 +1341,6 @@ export class Rinwllc implements INodeType {
 								default: '',
 								required: true,
 								description: 'Phone number with country code',
-							},
-							{
-								displayName: 'Email',
-								name: 'email',
-								type: 'string',
-								default: '',
-							},
-							{
-								displayName: 'Company',
-								name: 'company',
-								type: 'string',
-								default: '',
 							},
 						],
 					},
@@ -1448,7 +1445,6 @@ export class Rinwllc implements INodeType {
 				},
 				default: '',
 				required: true,
-				description: 'Catalog ID',
 			},
 			{
 				displayName: 'Body Text',
@@ -1655,11 +1651,11 @@ export class Rinwllc implements INodeType {
 					},
 				},
 				options: [
-					{ name: 'PDF', value: 'application/pdf' },
 					{ name: 'JPEG', value: 'image/jpeg' },
 					{ name: 'JPG', value: 'image/jpg' },
-					{ name: 'PNG', value: 'image/png' },
 					{ name: 'MP4', value: 'video/mp4' },
+					{ name: 'PDF', value: 'application/pdf' },
+					{ name: 'PNG', value: 'image/png' },
 				],
 				default: 'application/pdf',
 				required: true,
@@ -1826,7 +1822,7 @@ export class Rinwllc implements INodeType {
 								default: 'body',
 							},
 							{
-								displayName: 'Sub Type (for buttons)',
+								displayName: 'Sub Type (for Buttons)',
 								name: 'subType',
 								type: 'options',
 								displayOptions: {
@@ -1870,11 +1866,11 @@ export class Rinwllc implements INodeType {
 												name: 'type',
 												type: 'options',
 												options: [
-													{ name: 'Text', value: 'text' },
-													{ name: 'Image', value: 'image' },
-													{ name: 'Video', value: 'video' },
 													{ name: 'Document', value: 'document' },
+													{ name: 'Image', value: 'image' },
 													{ name: 'Payload', value: 'payload' },
+													{ name: 'Text', value: 'text' },
+													{ name: 'Video', value: 'video' },
 												],
 												default: 'text',
 											},
@@ -2073,6 +2069,7 @@ export class Rinwllc implements INodeType {
 				displayName: 'Email',
 				name: 'email',
 				type: 'string',
+				placeholder: 'name@email.com',
 				displayOptions: {
 					show: {
 						resource: ['businessProfile'],
@@ -2093,23 +2090,23 @@ export class Rinwllc implements INodeType {
 					},
 				},
 				options: [
+					{ name: 'Apparel', value: 'APPAREL' },
 					{ name: 'Automotive', value: 'AUTO' },
 					{ name: 'Beauty', value: 'BEAUTY' },
-					{ name: 'Apparel', value: 'APPAREL' },
 					{ name: 'Education', value: 'EDU' },
 					{ name: 'Entertainment', value: 'ENTERTAIN' },
 					{ name: 'Event Planning', value: 'EVENT_PLAN' },
 					{ name: 'Finance', value: 'FINANCE' },
-					{ name: 'Grocery', value: 'GROCERY' },
 					{ name: 'Government', value: 'GOVT' },
-					{ name: 'Hotel', value: 'HOTEL' },
+					{ name: 'Grocery', value: 'GROCERY' },
 					{ name: 'Health', value: 'HEALTH' },
+					{ name: 'Hotel', value: 'HOTEL' },
 					{ name: 'Non-Profit', value: 'NONPROFIT' },
+					{ name: 'Other', value: 'OTHER' },
 					{ name: 'Professional Services', value: 'PROF_SERVICES' },
+					{ name: 'Restaurant', value: 'RESTAURANT' },
 					{ name: 'Retail', value: 'RETAIL' },
 					{ name: 'Travel', value: 'TRAVEL' },
-					{ name: 'Restaurant', value: 'RESTAURANT' },
-					{ name: 'Other', value: 'OTHER' },
 				],
 				default: 'OTHER',
 			},
@@ -2175,10 +2172,10 @@ export class Rinwllc implements INodeType {
 				name: 'rawMethod',
 				type: 'options',
 				options: [
-					{ name: 'GET', value: 'GET' },
-					{ name: 'POST', value: 'POST' },
 					{ name: 'DELETE', value: 'DELETE' },
+					{ name: 'GET', value: 'GET' },
 					{ name: 'PATCH', value: 'PATCH' },
+					{ name: 'POST', value: 'POST' },
 					{ name: 'PUT', value: 'PUT' },
 				],
 				displayOptions: {
@@ -2249,6 +2246,7 @@ export class Rinwllc implements INodeType {
 				displayName: 'Verify Token',
 				name: 'verifyToken',
 				type: 'string',
+				typeOptions: { password: true },
 				displayOptions: {
 					show: {
 						resource: ['businessProfile'],
@@ -2281,6 +2279,7 @@ export class Rinwllc implements INodeType {
 				displayName: 'Verify Token',
 				name: 'phoneVerifyToken',
 				type: 'string',
+				typeOptions: { password: true },
 				displayOptions: {
 					show: {
 						resource: ['phoneNumber'],
@@ -2320,7 +2319,7 @@ export class Rinwllc implements INodeType {
 				},
 				default: '',
 				description: 'JSON array of ice breaker prompts',
-				placeholder: '[{"id":"1","text":"Help me get started"}]',
+				placeholder: '["Help me get started"]',
 			},
 			{
 				displayName: 'Commands',
@@ -2396,14 +2395,14 @@ export class Rinwllc implements INodeType {
 					},
 				},
 				options: [
-					{ name: 'Sign Up', value: 'SIGN_UP' },
-					{ name: 'Sign In', value: 'SIGN_IN' },
 					{ name: 'Appointment Booking', value: 'APPOINTMENT_BOOKING' },
-					{ name: 'Lead Generation', value: 'LEAD_GENERATION' },
 					{ name: 'Contact Us', value: 'CONTACT_US' },
 					{ name: 'Customer Support', value: 'CUSTOMER_SUPPORT' },
-					{ name: 'Survey', value: 'SURVEY' },
+					{ name: 'Lead Generation', value: 'LEAD_GENERATION' },
 					{ name: 'Other', value: 'OTHER' },
+					{ name: 'Sign In', value: 'SIGN_IN' },
+					{ name: 'Sign Up', value: 'SIGN_UP' },
+					{ name: 'Survey', value: 'SURVEY' },
 				],
 				default: ['OTHER'],
 			},
@@ -2849,6 +2848,7 @@ export class Rinwllc implements INodeType {
 				displayName: 'Verify Token',
 				name: 'systemVerifyToken',
 				type: 'string',
+				typeOptions: { password: true },
 				displayOptions: {
 					show: {
 						resource: ['system'],
@@ -2973,6 +2973,7 @@ export class Rinwllc implements INodeType {
 				],
 			}
 		],
+		usableAsTool: true,
 	};
 
 	async execute(this: IExecuteFunctions): Promise<INodeExecutionData[][]> {
@@ -3265,7 +3266,7 @@ export class Rinwllc implements INodeType {
 							},
 						);
 						// Skip the normal message sending below
-						returnData.push({ json: responseData });
+						returnData.push({ json: responseData, pairedItem: { item: i } });
 						continue;
 					} else if (operation === 'requestLocation') {
 						const requestLocationBody = this.getNodeParameter('requestLocationBody', i) as string;
@@ -3609,7 +3610,7 @@ export class Rinwllc implements INodeType {
 						);
 					} else if (operation === 'getTemplates') {
 						if (!businessAccountId) {
-							throw new NodeOperationError(this.getNode(), 'Business Account ID is required for this operation');
+							throw new NodeOperationError(this.getNode(), 'Business Account ID is required for this operation', { itemIndex: i });
 						}
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
@@ -3635,7 +3636,7 @@ export class Rinwllc implements INodeType {
 						);
 					} else if (operation === 'createTemplate') {
 						if (!businessAccountId) {
-							throw new NodeOperationError(this.getNode(), 'Business Account ID is required for this operation');
+							throw new NodeOperationError(this.getNode(), 'Business Account ID is required for this operation', { itemIndex: i });
 						}
 
 						const templateJson = this.getNodeParameter('templateJson', i) as string;
@@ -3653,7 +3654,7 @@ export class Rinwllc implements INodeType {
 						);
 					} else if (operation === 'deleteTemplate') {
 						if (!businessAccountId) {
-							throw new NodeOperationError(this.getNode(), 'Business Account ID is required for this operation');
+							throw new NodeOperationError(this.getNode(), 'Business Account ID is required for this operation', { itemIndex: i });
 						}
 
 						const templateName = this.getNodeParameter('templateName', i) as string;
@@ -3717,7 +3718,7 @@ export class Rinwllc implements INodeType {
 						);
 					} else if (operation === 'upsertMessageTemplates') {
 						if (!businessAccountId) {
-							throw new NodeOperationError(this.getNode(), 'Business Account ID is required for this operation');
+							throw new NodeOperationError(this.getNode(), 'Business Account ID is required for this operation', { itemIndex: i });
 						}
 
 						const templateData = this.getNodeParameter('upsertTemplateData', i) as string;
@@ -3734,7 +3735,7 @@ export class Rinwllc implements INodeType {
 						);
 					} else if (operation === 'migrateTemplates') {
 						if (!businessAccountId) {
-							throw new NodeOperationError(this.getNode(), 'Business Account ID is required for this operation');
+							throw new NodeOperationError(this.getNode(), 'Business Account ID is required for this operation', { itemIndex: i });
 						}
 
 						const sourceWabaId = this.getNodeParameter('sourceWabaId', i) as string;
@@ -3801,7 +3802,7 @@ export class Rinwllc implements INodeType {
 						);
 					} else if (operation === 'getBusinessAccount') {
 						if (!businessAccountId) {
-							throw new NodeOperationError(this.getNode(), 'Business Account ID is required for this operation');
+							throw new NodeOperationError(this.getNode(), 'Business Account ID is required for this operation', { itemIndex: i });
 						}
 
 						const fields = this.getNodeParameter('accountFields', i, 'id,name,timezone_id') as string;
@@ -3894,7 +3895,7 @@ export class Rinwllc implements INodeType {
 						);
 					} else if (operation === 'setWebhookUrl') {
 						if (!businessAccountId) {
-							throw new NodeOperationError(this.getNode(), 'Business Account ID is required for this operation');
+							throw new NodeOperationError(this.getNode(), 'Business Account ID is required for this operation', { itemIndex: i });
 						}
 
 						const callbackUrl = this.getNodeParameter('callbackUrl', i) as string;
@@ -3915,7 +3916,7 @@ export class Rinwllc implements INodeType {
 						);
 					} else if (operation === 'deleteWebhookUrl') {
 						if (!businessAccountId) {
-							throw new NodeOperationError(this.getNode(), 'Business Account ID is required for this operation');
+							throw new NodeOperationError(this.getNode(), 'Business Account ID is required for this operation', { itemIndex: i });
 						}
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
@@ -3929,7 +3930,7 @@ export class Rinwllc implements INodeType {
 						);
 					} else if (operation === 'getSubscribedApps') {
 						if (!businessAccountId) {
-							throw new NodeOperationError(this.getNode(), 'Business Account ID is required for this operation');
+							throw new NodeOperationError(this.getNode(), 'Business Account ID is required for this operation', { itemIndex: i });
 						}
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
@@ -3950,7 +3951,7 @@ export class Rinwllc implements INodeType {
 				else if (resource === 'phoneNumber') {
 					if (operation === 'getPhoneNumbers') {
 						if (!businessAccountId) {
-							throw new NodeOperationError(this.getNode(), 'Business Account ID is required for this operation');
+							throw new NodeOperationError(this.getNode(), 'Business Account ID is required for this operation', { itemIndex: i });
 						}
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
@@ -4093,7 +4094,7 @@ export class Rinwllc implements INodeType {
 				else if (resource === 'flow') {
 					if (operation === 'getFlows') {
 						if (!businessAccountId) {
-							throw new NodeOperationError(this.getNode(), 'Business Account ID is required for this operation');
+							throw new NodeOperationError(this.getNode(), 'Business Account ID is required for this operation', { itemIndex: i });
 						}
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
@@ -4119,7 +4120,7 @@ export class Rinwllc implements INodeType {
 						);
 					} else if (operation === 'createFlow') {
 						if (!businessAccountId) {
-							throw new NodeOperationError(this.getNode(), 'Business Account ID is required for this operation');
+							throw new NodeOperationError(this.getNode(), 'Business Account ID is required for this operation', { itemIndex: i });
 						}
 
 						const flowName = this.getNodeParameter('flowName', i) as string;
@@ -4252,7 +4253,7 @@ export class Rinwllc implements INodeType {
 						);
 					} else if (operation === 'migrateFlows') {
 						if (!businessAccountId) {
-							throw new NodeOperationError(this.getNode(), 'Business Account ID is required for this operation');
+							throw new NodeOperationError(this.getNode(), 'Business Account ID is required for this operation', { itemIndex: i });
 						}
 
 						const sourceFlowWabaId = this.getNodeParameter('sourceFlowWabaId', i) as string;

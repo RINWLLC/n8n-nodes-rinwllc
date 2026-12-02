@@ -2,7 +2,7 @@
 
 ![RINW Company](https://r2.rinw.sa/images/rinw_face_black_on_white.svg)
 
-**RINW Company** nodes for n8n:
+**RINW Company** nodes for [n8n](https://n8n.partnerlinks.io/rinwllc):
 
 - **RINW KPI** and **RINW KPI Trigger**: connect n8n to the [KPI platform](https://m.rinw.sa) by RINW Company. Read your WhatsApp forms and their responses, start a workflow on every new response, and review applications.
 - **RINW** (WhatsApp Cloud API): send messages, media and templates, and manage your business account from your workflows.
@@ -10,6 +10,8 @@
 ## Installation
 
 ### Community Nodes (Recommended)
+
+Don't have n8n yet? [Get n8n](https://n8n.partnerlinks.io/rinwllc) (RINW Company's n8n partner link).
 
 1. Open n8n
 2. Go to **Settings** > **Community Nodes**
