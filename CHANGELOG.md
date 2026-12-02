@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.6] - 2026-12-02
+
+Every request the RINW (WhatsApp) node sends was compared with Meta's current documentation.
+
+### Fixed
+- **Flows endpoint encryption**: requests are decrypted and answered with the AES key size Meta sends (128-bit). The earlier fixed 256-bit cipher could not decrypt Meta's requests. A wrong-length webhook signature is now rejected instead of raising an error.
+- **Phone number webhook override**: set and delete use `POST /{phone-number-id}` with `webhook_configuration`.
+- **Business account webhook override**: delete uses `POST /{waba-id}/subscribed_apps` without an override. The earlier `DELETE` unsubscribed the app from the account.
+- **Call permissions**: `GET /{phone-number-id}/call_permissions?user_wa_id=…`, with the new User Phone Number field.
+- **Flow metrics**: Meta's metric names (endpoint request count, error, error rate, latency, availability), granularities (day, hour, lifetime) and request format. Meta announced the deprecation of the Metrics API for 30 April 2026.
+
+### Changed
+- Flow template generation writes `data_api_version` **4.0**, the version Meta recommends (adds the optional flow token signature).
+- Conversational automation **Commands** is a typed list (name, description). A saved text value is sent as written.
+
+### Removed
+- "Enable Welcome Message": not part of Meta's conversational components API.
+- Flow "Exchange Data": `data_exchange` is an action Meta sends to your endpoint, not a Graph API request. Use the RINW Flow Trigger to answer it.
+
 ## [3.1.5] - 2026-12-02
 
 ### Fixed
@@ -245,6 +264,7 @@ For more information, visit:
 - **GitHub Repository**: https://github.com/RINWLLC/n8n-nodes-rinwllc
 - **Documentation**: https://rinw.sa
 
+[3.1.6]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.1.5...v3.1.6
 [3.1.5]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.1.4...v3.1.5
 [3.1.4]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.1.3...v3.1.4
 [3.1.3]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.1.2...v3.1.3

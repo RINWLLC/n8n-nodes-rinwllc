@@ -1,6 +1,6 @@
 {
   "name": "@rinwllc/n8n-nodes-rinwllc",
-  "version": "3.1.5",
+  "version": "3.1.6",
   "description": "RINW Company - WhatsApp Cloud API integration for n8n. Send messages, media, templates, and manage business communications",
   "keywords": [
     "n8n-community-node-package",
