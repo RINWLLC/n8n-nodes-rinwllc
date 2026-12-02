@@ -600,12 +600,6 @@ export class Rinwllc implements INodeType {
 						action: 'Get flow assets',
 					},
 					{
-						name: 'Get Flow Metrics',
-						value: 'getFlowMetrics',
-						description: 'Get flow performance metrics',
-						action: 'Get flow metrics',
-					},
-					{
 						name: 'Get Many',
 						value: 'getFlows',
 						description: 'Get all flows',
@@ -2463,86 +2457,6 @@ export class Rinwllc implements INodeType {
 			},
 			{
 				displayName: 'Flow ID',
-				name: 'metricsFlowId',
-				type: 'string',
-				displayOptions: {
-					show: {
-						resource: ['flow'],
-						operation: ['getFlowMetrics'],
-					},
-				},
-				default: '',
-				required: true,
-				description: 'Flow ID to get metrics for',
-			},
-			{
-				displayName: 'Metric Name',
-				name: 'metricName',
-				type: 'options',
-				displayOptions: {
-					show: {
-						resource: ['flow'],
-						operation: ['getFlowMetrics'],
-					},
-				},
-				options: [
-					{ name: 'Endpoint Availability', value: 'ENDPOINT_AVAILABILITY' },
-					{ name: 'Endpoint Request Count', value: 'ENDPOINT_REQUEST_COUNT' },
-					{ name: 'Endpoint Request Error', value: 'ENDPOINT_REQUEST_ERROR' },
-					{ name: 'Endpoint Request Error Rate', value: 'ENDPOINT_REQUEST_ERROR_RATE' },
-					{ name: 'Endpoint Request Latency (Seconds, Ceiling)', value: 'ENDPOINT_REQUEST_LATENCY_SECONDS_CEIL' },
-				],
-				default: 'ENDPOINT_REQUEST_COUNT',
-				required: true,
-				description: 'Type of metric to retrieve',
-			},
-			{
-				displayName: 'Granularity',
-				name: 'granularity',
-				type: 'options',
-				displayOptions: {
-					show: {
-						resource: ['flow'],
-						operation: ['getFlowMetrics'],
-					},
-				},
-				options: [
-					{ name: 'Day', value: 'DAY' },
-					{ name: 'Hour', value: 'HOUR' },
-					{ name: 'Lifetime', value: 'LIFETIME' },
-				],
-				default: 'DAY',
-				required: true,
-				description: 'Granularity of metrics',
-			},
-			{
-				displayName: 'Since Date',
-				name: 'sinceDate',
-				type: 'dateTime',
-				displayOptions: {
-					show: {
-						resource: ['flow'],
-						operation: ['getFlowMetrics'],
-					},
-				},
-				default: '',
-				description: 'Start date for metrics',
-			},
-			{
-				displayName: 'Until Date',
-				name: 'untilDate',
-				type: 'dateTime',
-				displayOptions: {
-					show: {
-						resource: ['flow'],
-						operation: ['getFlowMetrics'],
-					},
-				},
-				default: '',
-				description: 'End date for metrics',
-			},
-			{
-				displayName: 'Flow ID',
 				name: 'assetsFlowId',
 				type: 'string',
 				displayOptions: {
@@ -4314,28 +4228,6 @@ export class Rinwllc implements INodeType {
 									asset_type: 'FLOW_JSON',
 									messaging_product: 'whatsapp',
 								},
-								json: true,
-							},
-						);
-					} else if (operation === 'getFlowMetrics') {
-						const metricsFlowId = this.getNodeParameter('metricsFlowId', i) as string;
-						const metricName = this.getNodeParameter('metricName', i) as string;
-						const granularity = this.getNodeParameter('granularity', i) as string;
-						const sinceDate = this.getNodeParameter('sinceDate', i, '') as string;
-						const untilDate = this.getNodeParameter('untilDate', i, '') as string;
-
-						let metricField = `metric.name(${metricName}).granularity(${granularity})`;
-						if (sinceDate) metricField += `.since(${new Date(sinceDate).toISOString().split('T')[0]})`;
-						if (untilDate) metricField += `.until(${new Date(untilDate).toISOString().split('T')[0]})`;
-						const qs = { fields: metricField };
-
-						responseData = await this.helpers.httpRequestWithAuthentication.call(
-							this,
-							'rinwllcApi',
-							{
-								method: 'GET',
-								url: `${baseUrl}/${metricsFlowId}`,
-								qs,
 								json: true,
 							},
 						);

@@ -40,6 +40,7 @@ export class RinwKpi implements INodeType {
 					{ name: 'Create Draft', value: 'createDraft', action: 'Create a draft form', description: 'Create a draft WhatsApp form from a description. Nothing is published or sent: the owner reviews and publishes it in the KPI platform.' },
 					{ name: 'Get', value: 'get', action: 'Get a form', description: 'Get one form' },
 					{ name: 'Get Many', value: 'getAll', action: 'Get many forms', description: 'Get many your forms' },
+					{ name: 'Get Statistics', value: 'getStats', action: 'Get the statistics of a form', description: 'How many people the form was sent to, how many completed it, the completion rate and the median time to complete' },
 				],
 				default: 'getAll',
 			},
@@ -64,7 +65,7 @@ export class RinwKpi implements INodeType {
 				required: true,
 				default: '',
 				description: 'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
-				displayOptions: { show: { resource: ['form'], operation: ['get'] } },
+				displayOptions: { show: { resource: ['form'], operation: ['get', 'getStats'] } },
 			},
 			{
 				displayName: 'Form Name or ID',
@@ -191,6 +192,8 @@ export class RinwKpi implements INodeType {
 						lang: this.getNodeParameter('lang', i) as string,
 						screens: typeof screensValue === 'string' ? JSON.parse(screensValue) : screensValue,
 					});
+				} else if (resource === 'form' && operation === 'getStats') {
+					result = await kpiRequest.call(this, 'GET', `/forms/${encodeURIComponent(this.getNodeParameter('formId', i) as string)}/stats`);
 				} else if (resource === 'form') {
 					result = await kpiRequest.call(this, 'GET', `/forms/${encodeURIComponent(this.getNodeParameter('formId', i) as string)}`);
 				} else if (operation === 'getAll') {
