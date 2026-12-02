@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.2] - 2026-12-02
+
+### Changed
+- README: links to n8n use RINW Company's n8n partner link.
+
 ## [3.1.1] - 2026-12-02
 
 ### Changed
@@ -210,6 +215,7 @@ For more information, visit:
 - **GitHub Repository**: https://github.com/RINWLLC/n8n-nodes-rinwllc
 - **Documentation**: https://rinw.sa
 
+[3.1.2]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.1.1...v3.1.2
 [3.1.1]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.1.0...v3.1.1
 [3.1.0]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.0.0...v3.1.0
 [3.0.0]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v2.0.4...v3.0.0
