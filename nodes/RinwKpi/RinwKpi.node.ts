@@ -1,5 +1,5 @@
-import type { IDataObject, IExecuteFunctions, INodeExecutionData, INodeType, INodeTypeDescription } from 'n8n-workflow';
-import { NodeConnectionTypes } from 'n8n-workflow';
+import type { IDataObject, IExecuteFunctions, INodeExecutionData, INodeType, INodeTypeDescription, JsonObject } from 'n8n-workflow';
+import { NodeApiError, NodeConnectionTypes } from 'n8n-workflow';
 
 import { getForms, kpiRequest } from './shared';
 
@@ -8,7 +8,7 @@ export class RinwKpi implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'RINW KPI',
 		name: 'rinwKpi',
-		icon: 'file:rinwKpi.svg',
+		icon: { light: 'file:rinwKpi.svg', dark: 'file:rinwKpi.dark.svg' },
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
@@ -38,7 +38,7 @@ export class RinwKpi implements INodeType {
 				displayOptions: { show: { resource: ['form'] } },
 				options: [
 					{ name: 'Get', value: 'get', action: 'Get a form', description: 'Get one form' },
-					{ name: 'Get Many', value: 'getAll', action: 'Get many forms', description: 'Get all your forms' },
+					{ name: 'Get Many', value: 'getAll', action: 'Get many forms', description: 'Get many your forms' },
 				],
 				default: 'getAll',
 			},
@@ -113,11 +113,11 @@ export class RinwKpi implements INodeType {
 				name: 'status',
 				type: 'options',
 				options: [
-					{ name: 'New', value: 'new' },
-					{ name: 'Under Review', value: 'review' },
-					{ name: 'Shortlisted', value: 'shortlisted' },
 					{ name: 'Accepted', value: 'accepted' },
+					{ name: 'New', value: 'new' },
 					{ name: 'Rejected', value: 'rejected' },
+					{ name: 'Shortlisted', value: 'shortlisted' },
+					{ name: 'Under Review', value: 'review' },
 				],
 				default: 'review',
 				displayOptions: { show: { resource: ['response'], operation: ['review'] } },
@@ -186,7 +186,7 @@ export class RinwKpi implements INodeType {
 					out.push({ json: { error: (error as Error).message }, pairedItem: { item: i } });
 					continue;
 				}
-				throw error;
+				throw new NodeApiError(this.getNode(), error as JsonObject, { itemIndex: i });
 			}
 		}
 		return [out];

@@ -16,7 +16,7 @@ export class RinwllcTrigger implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'RINW Webhook Trigger',
 		name: 'rinwllcTrigger',
-		icon: 'file:rinwllcTrigger.svg',
+		icon: { light: 'file:rinwllcTrigger.svg', dark: 'file:rinwllcTrigger.dark.svg' },
 		group: ['trigger'],
 		version: 1,
 		subtitle: 'WhatsApp Cloud API',
@@ -45,6 +45,7 @@ export class RinwllcTrigger implements INodeType {
 				displayName: 'Verify Token',
 				name: 'verifyToken',
 				type: 'string',
+				typeOptions: { password: true },
 				default: '',
 				required: true,
 				description: 'The verify token for webhook verification (can be any string)',

@@ -3,12 +3,19 @@ const path = require('path');
 
 const iconMappings = [
 	['credentials/rinwllcApi.svg', 'dist/credentials/rinwllcApi.svg'],
+	['credentials/rinwllcApi.dark.svg', 'dist/credentials/rinwllcApi.dark.svg'],
 	['nodes/Rinwllc/rinwllc.svg', 'dist/nodes/Rinwllc/rinwllc.svg'],
+	['nodes/Rinwllc/rinwllc.dark.svg', 'dist/nodes/Rinwllc/rinwllc.dark.svg'],
 	['nodes/RinwllcTrigger/rinwllcTrigger.svg', 'dist/nodes/RinwllcTrigger/rinwllcTrigger.svg'],
+	['nodes/RinwllcTrigger/rinwllcTrigger.dark.svg', 'dist/nodes/RinwllcTrigger/rinwllcTrigger.dark.svg'],
 	['nodes/RinwllcFlowTrigger/rinwllcFlowTrigger.svg', 'dist/nodes/RinwllcFlowTrigger/rinwllcFlowTrigger.svg'],
+	['nodes/RinwllcFlowTrigger/rinwllcFlowTrigger.dark.svg', 'dist/nodes/RinwllcFlowTrigger/rinwllcFlowTrigger.dark.svg'],
 	['credentials/rinwKpiApi.svg', 'dist/credentials/rinwKpiApi.svg'],
+	['credentials/rinwKpiApi.dark.svg', 'dist/credentials/rinwKpiApi.dark.svg'],
 	['nodes/RinwKpi/rinwKpi.svg', 'dist/nodes/RinwKpi/rinwKpi.svg'],
+	['nodes/RinwKpi/rinwKpi.dark.svg', 'dist/nodes/RinwKpi/rinwKpi.dark.svg'],
 	['nodes/RinwKpiTrigger/rinwKpiTrigger.svg', 'dist/nodes/RinwKpiTrigger/rinwKpiTrigger.svg'],
+	['nodes/RinwKpiTrigger/rinwKpiTrigger.dark.svg', 'dist/nodes/RinwKpiTrigger/rinwKpiTrigger.dark.svg'],
 ];
 
 for (const [source, destination] of iconMappings) {

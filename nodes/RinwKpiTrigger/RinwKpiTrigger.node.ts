@@ -8,7 +8,7 @@ export class RinwKpiTrigger implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'RINW KPI Trigger',
 		name: 'rinwKpiTrigger',
-		icon: 'file:rinwKpiTrigger.svg',
+		icon: { light: 'file:rinwKpiTrigger.svg', dark: 'file:rinwKpiTrigger.dark.svg' },
 		group: ['trigger'],
 		version: 1,
 		subtitle: 'New response',

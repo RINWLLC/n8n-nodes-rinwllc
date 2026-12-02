@@ -10,7 +10,7 @@ import {
 export class RinwKpiApi implements ICredentialType {
 	name = 'rinwKpiApi';
 	displayName = 'RINW KPI API';
-	icon: Icon = 'file:rinwKpiApi.svg';
+	icon: Icon = { light: 'file:rinwKpiApi.svg', dark: 'file:rinwKpiApi.dark.svg' };
 	documentationUrl = 'https://github.com/RINWLLC/n8n-nodes-rinwllc#rinw-kpi';
 	properties: INodeProperties[] = [
 		{

@@ -16,7 +16,7 @@ export class RinwllcFlowTrigger implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'RINW Flow Trigger',
 		name: 'rinwllcFlowTrigger',
-		icon: 'file:rinwllcFlowTrigger.svg',
+		icon: { light: 'file:rinwllcFlowTrigger.svg', dark: 'file:rinwllcFlowTrigger.dark.svg' },
 		group: ['trigger'],
 		version: 1,
 		subtitle: 'WhatsApp Cloud API',
