@@ -52,7 +52,7 @@ The nodes use the RINW KPI API. Authenticate with `Authorization: Bearer <key>`.
 | `GET /v1/me` | Checks the key |
 | `GET /v1/forms` | Your forms |
 | `GET /v1/forms/{id}` | One form |
-| `GET /v1/forms/{id}/responses?since=<ms>&limit=<1-100>` | Responses received after `since`, oldest first |
+| `GET /v1/forms/{id}/responses?after=<response id>&since=<ms>&limit=<1-100>` | Responses oldest first: after a response (`after`), or received after a time (`since`) |
 | `GET /v1/responses/{id}` | One response |
 | `POST /v1/responses/{id}/review` | Body `{"status": "...", "note": "...", "notify": true}` |
 
