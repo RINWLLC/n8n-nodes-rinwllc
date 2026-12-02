@@ -160,13 +160,16 @@ export class RinwKpi implements INodeType {
 					const returnAll = this.getNodeParameter('returnAll', i) as boolean;
 					const limit = returnAll ? Infinity : (this.getNodeParameter('limit', i) as number);
 					const sinceParam = this.getNodeParameter('since', i) as string;
-					let since = sinceParam ? new Date(sinceParam).getTime() : 0;
+					const since = sinceParam ? new Date(sinceParam).getTime() : 0;
 					const rows: IDataObject[] = [];
+					// Continue after the last response id, so responses that share a timestamp are never skipped.
+					let after: string | undefined;
 					while (rows.length < limit) {
-						const { data } = await kpiRequest.call(this, 'GET', `/forms/${formId}/responses`, { since, limit: Math.min(100, limit - rows.length) });
+						const size = Math.min(100, limit - rows.length);
+						const { data } = await kpiRequest.call(this, 'GET', `/forms/${formId}/responses`, after ? { after, limit: size } : { since, limit: size });
 						rows.push(...data);
-						if (data.length < 100) break;
-						since = data[data.length - 1].receivedAt as number;
+						if (data.length < size) break;
+						after = data[data.length - 1].id as string;
 					}
 					result = rows;
 				} else if (operation === 'get') {
