@@ -6,11 +6,11 @@ import {
 	INodeProperties,
 } from 'n8n-workflow';
 
-export class BcdrllcApi implements ICredentialType {
-	name = 'bcdrllcApi';
-	displayName = 'BCDR Cloud API';
-	icon: Icon = 'file:bcdrllcApi.svg';
-	documentationUrl = 'https://bcdr.sa/docs/api';
+export class RinwllcApi implements ICredentialType {
+	name = 'rinwllcApi';
+	displayName = 'RINW Cloud API';
+	icon: Icon = 'file:rinwllcApi.svg';
+	documentationUrl = 'https://github.com/RINWLLC/n8n-nodes-rinwllc#readme';
 	properties: INodeProperties[] = [
 		{
 			displayName: 'Access Token',

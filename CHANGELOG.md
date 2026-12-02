@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.0] - 2026-12-02
+
+### Changed (breaking)
+- Package renamed from `n8n-nodes-bcdrllc` to `@rinwllc/n8n-nodes-rinwllc` and moved to RINW Company (RINWLLC).
+- Node types renamed: `Bcdrllc` → `Rinwllc`, `BcdrllcTrigger` → `RinwllcTrigger`, `BcdrllcFlowTrigger` → `RinwllcFlowTrigger`; credential `bcdrllcApi` → `rinwllcApi`.
+- Existing workflows must replace the old nodes with the new ones and re-select the credential.
+- Icons, links and contact details updated to RINW (rinw.sa).
+
 ## [2.0.0] - 2024-12-24
 
 ### 🚀 Major Release - Complete WhatsApp Cloud API Coverage
@@ -116,8 +124,8 @@ This release represents a complete rewrite and expansion of the package, achievi
 - Set typing indicators
 
 #### Webhooks (Trigger Nodes)
-- **BcdrllcTrigger** - Receive message webhooks (text, media, interactive responses, etc.)
-- **BcdrllcFlowTrigger** - Handle Flow Data Exchange requests with encryption support
+- **RinwllcTrigger** - Receive message webhooks (text, media, interactive responses, etc.)
+- **RinwllcFlowTrigger** - Handle Flow Data Exchange requests with encryption support
 
 ### Changed
 
@@ -184,9 +192,10 @@ This release represents a complete rewrite and expansion of the package, achievi
 ---
 
 For more information, visit:
-- **NPM Package**: https://www.npmjs.com/package/n8n-nodes-bcdrllc
-- **GitHub Repository**: https://github.com/BCDRLLC/n8n-nodes-bcdrllc
-- **Documentation**: https://bcdr.sa
+- **NPM Package**: https://www.npmjs.com/package/@rinwllc/n8n-nodes-rinwllc
+- **GitHub Repository**: https://github.com/RINWLLC/n8n-nodes-rinwllc
+- **Documentation**: https://rinw.sa
 
-[2.0.0]: https://github.com/BCDRLLC/n8n-nodes-bcdrllc/compare/v1.0.0...v2.0.0
-[1.0.0]: https://github.com/BCDRLLC/n8n-nodes-bcdrllc/releases/tag/v1.0.0
+[3.0.0]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v2.0.4...v3.0.0
+[2.0.0]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v1.0.0...v2.0.0
+[1.0.0]: https://github.com/RINWLLC/n8n-nodes-rinwllc/releases/tag/v1.0.0

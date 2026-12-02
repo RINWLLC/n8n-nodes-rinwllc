@@ -12,23 +12,23 @@ import {
 
 import { decryptFlowRequest, encryptFlowResponse } from '../../utils/encryption';
 
-export class BcdrllcFlowTrigger implements INodeType {
+export class RinwllcFlowTrigger implements INodeType {
 	description: INodeTypeDescription = {
-		displayName: 'BCDR Flow Trigger',
-		name: 'bcdrllcFlowTrigger',
-		icon: 'file:bcdrllcFlowTrigger.svg',
+		displayName: 'RINW Flow Trigger',
+		name: 'rinwllcFlowTrigger',
+		icon: 'file:rinwllcFlowTrigger.svg',
 		group: ['trigger'],
 		version: 1,
 		subtitle: 'WhatsApp Cloud API',
 		description: 'Handle WhatsApp Flow data exchange requests with encryption',
 		defaults: {
-			name: 'BCDR Flow',
+			name: 'RINW Flow',
 		},
 		inputs: [],
 		outputs: [NodeConnectionTypes.Main],
 		credentials: [
 			{
-				name: 'bcdrllcApi',
+				name: 'rinwllcApi',
 				required: true,
 			},
 		],
@@ -127,7 +127,7 @@ export class BcdrllcFlowTrigger implements INodeType {
 	};
 
 	async webhook(this: IWebhookFunctions): Promise<IWebhookResponseData> {
-		const credentials = (await this.getCredentials('bcdrllcApi')) as ICredentialDataDecryptedObject;
+		const credentials = (await this.getCredentials('rinwllcApi')) as ICredentialDataDecryptedObject;
 		const acknowledgeErrors = this.getNodeParameter('acknowledgeErrors') as boolean;
 		const responseMode = this.getNodeParameter('responseMode') as string;
 		

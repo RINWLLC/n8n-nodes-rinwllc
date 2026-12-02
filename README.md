@@ -1,8 +1,8 @@
-# n8n-nodes-bcdrllc
+# @rinwllc/n8n-nodes-rinwllc
 
-![BCDR Company](https://r2.bcdr.sa/images/bimilogo.svg)
+![RINW Company](https://rinw.sa/logo-mark.svg)
 
-**BCDR Company** - Cloud API integration for n8n
+**RINW Company** - Cloud API integration for n8n
 
 Send messages, media, templates, and manage business communications directly from your n8n workflows.
 
@@ -12,13 +12,13 @@ Send messages, media, templates, and manage business communications directly fro
 
 1. Open n8n
 2. Go to **Settings** > **Community Nodes**
-3. Click **Install** and search for `n8n-nodes-bcdrllc`
+3. Click **Install** and search for `@rinwllc/n8n-nodes-rinwllc`
 4. Click **Install**
 
 ### Manual Installation
 
 ```bash
-npm install n8n-nodes-bcdrllc
+npm install @rinwllc/n8n-nodes-rinwllc
 ```
 
 ## Configuration
@@ -26,7 +26,7 @@ npm install n8n-nodes-bcdrllc
 ### Credentials Setup
 
 1. Get your API credentials from Meta for Developers
-2. In n8n, create new **Bcdrllc API** credentials
+2. In n8n, create new **RINW API** credentials
 3. Enter the following:
    - **Access Token**: Your access token
    - **Phone Number ID**: Your phone number ID  
@@ -61,7 +61,7 @@ npm install n8n-nodes-bcdrllc
   "resource": "message",
   "operation": "sendText",
   "to": "966565430200",
-  "message": "Hello from BCDR Company!",
+  "message": "Hello from RINW Company!",
   "previewUrl": true
 }
 ```
@@ -106,12 +106,12 @@ npm install n8n-nodes-bcdrllc
 }
 ```
 
-## About BCDR Company
+## About RINW Company
 
-**BCDR Company** (شركة بي سي دي آر)
+**RINW Company** (شركة بي سي دي آر)
 
-- **Website**: https://bcdr.sa
-- **Email**: sales@bcdr.sa
+- **Website**: https://rinw.sa
+- **Email**: sales@rinw.sa
 - **Phone**: +966565430200
 - **Location**: Jeddah, Saudi Arabia
 - **CR Number**: 4030587068
@@ -120,13 +120,13 @@ npm install n8n-nodes-bcdrllc
 ## Support
 
 For issues and questions:
-- **Email**: sales@bcdr.sa
-- **GitHub**: https://github.com/BCDRLLC/n8n-nodes-bcdrllc/issues
-- **Documentation**: https://bcdr.sa/docs
+- **Email**: sales@rinw.sa
+- **GitHub**: https://github.com/RINWLLC/n8n-nodes-rinwllc/issues
+- **Documentation**: https://github.com/RINWLLC/n8n-nodes-rinwllc#readme
 
 ## License
 
-MIT License - Copyright (c) 2025 BCDR Company
+MIT License - Copyright (c) 2025 RINW Company
 
 ## Version
 
@@ -134,4 +134,4 @@ MIT License - Copyright (c) 2025 BCDR Company
 
 ---
 
-**Built with ❤️ by BCDR Company ®**
+**Built with ❤️ by RINW Company ®**
