@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.9] - 2026-12-02
+
+### Added
+- **RINW KPI → Form → Get Statistics**: how many people a form was sent to, how many completed it, the completion rate and the median time to complete.
+
+### Removed
+- **RINW → Flow → Get Flow Metrics**: Meta removed the Flows Metrics API (deprecated 30 April 2026). A live request on 2 December 2026 answered "(#100) Tried accessing nonexisting field (metric)".
+
 ## [3.1.8] - 2026-12-02
 
 ### Fixed
@@ -276,6 +284,7 @@ For more information, visit:
 - **GitHub Repository**: https://github.com/RINWLLC/n8n-nodes-rinwllc
 - **Documentation**: https://rinw.sa
 
+[3.1.9]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.1.8...v3.1.9
 [3.1.8]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.1.7...v3.1.8
 [3.1.7]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.1.6...v3.1.7
 [3.1.6]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.1.5...v3.1.6
