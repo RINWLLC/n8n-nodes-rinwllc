@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.4] - 2026-12-02
+
+### Fixed
+- Six operations could not run because the node read fields it never defined. The fields now exist: **Update Display Name** (New Display Name), **Update Phone Settings** (Settings), **Set Business Public Key** (Public Key), **Update Commerce Settings** (Cart Enabled, Catalog Visible), business profile **Update Conversational Automation** (Enable Welcome Message, Prompts), **Upsert Message Templates** (Templates). **Get Business Account** gains its Fields option.
+- Requests corrected to Meta's documented API: display name is sent as `new_display_name`; phone settings use `/{phone-number-id}/settings` (read and write); the business public key is set on `/{phone-number-id}/whatsapp_business_encryption` as `business_public_key`; business profile conversational automation uses `/{phone-number-id}/conversational_automation`.
+
+### Changed
+- Flow template generation writes Flow JSON **7.3** (was 5.0), the version the KPI platform uses.
+- Typed fields replace optional JSON fields: **Prompts** is a list of texts; the call **SDP** fields are a session with SDP and SDP Type. Workflows that saved the earlier JSON text keep working.
+- Template JSON, Request Body and Template Configuration are marked required (the node always parsed them).
+
+### Removed
+- "Automation JSON", "Commerce Settings JSON" and "Template Category": the node never read them.
+
 ## [3.1.3] - 2026-12-02
 
 ### Fixed
@@ -226,6 +240,7 @@ For more information, visit:
 - **GitHub Repository**: https://github.com/RINWLLC/n8n-nodes-rinwllc
 - **Documentation**: https://rinw.sa
 
+[3.1.4]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.1.3...v3.1.4
 [3.1.3]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.1.2...v3.1.3
 [3.1.2]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.1.1...v3.1.2
 [3.1.1]: https://github.com/RINWLLC/n8n-nodes-rinwllc/compare/v3.1.0...v3.1.1

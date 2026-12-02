@@ -1,4 +1,5 @@
 import {
+	IDataObject,
 	IExecuteFunctions,
 	JsonObject,
 	INodeExecutionData,
@@ -1890,26 +1891,10 @@ export class Rinwllc implements INodeType {
 				],
 			},
 			{
-				displayName: 'Template Category',
-				name: 'templateCategory',
-				type: 'options',
-				displayOptions: {
-					show: {
-						resource: ['template'],
-						operation: ['createTemplate'],
-					},
-				},
-				options: [
-					{ name: 'Marketing', value: 'MARKETING' },
-					{ name: 'Utility', value: 'UTILITY' },
-					{ name: 'Authentication', value: 'AUTHENTICATION' },
-				],
-				default: 'MARKETING',
-			},
-			{
 				displayName: 'Template JSON',
 				name: 'templateJson',
 				type: 'json',
+				required: true,
 				displayOptions: {
 					show: {
 						resource: ['template'],
@@ -2206,6 +2191,7 @@ export class Rinwllc implements INodeType {
 				displayName: 'Request Body (JSON)',
 				name: 'rawBody',
 				type: 'json',
+				required: true,
 				displayOptions: {
 					show: {
 						resource: ['message'],
@@ -2310,16 +2296,17 @@ export class Rinwllc implements INodeType {
 			{
 				displayName: 'Prompts (Ice Breakers)',
 				name: 'prompts',
-				type: 'json',
+				type: 'string',
+				typeOptions: { multipleValues: true, multipleValueButtonText: 'Add Prompt' },
 				displayOptions: {
 					show: {
 						resource: ['phoneNumber'],
 						operation: ['updateConversationalAutomation'],
 					},
 				},
-				default: '',
-				description: 'JSON array of ice breaker prompts',
-				placeholder: '["Help me get started"]',
+				default: [],
+				description: 'Ice breaker prompts shown to the user when the chat opens',
+				placeholder: 'Help me get started',
 			},
 			{
 				displayName: 'Commands',
@@ -2659,6 +2646,7 @@ export class Rinwllc implements INodeType {
 				displayName: 'Template Configuration (JSON)',
 				name: 'templateConfig',
 				type: 'json',
+				required: true,
 				displayOptions: {
 					show: {
 						resource: ['flow'],
@@ -2739,6 +2727,48 @@ export class Rinwllc implements INodeType {
 				description: 'Session Description Protocol offer',
 			},
 			{
+				displayName: 'New Display Name',
+				name: 'displayName',
+				type: 'string',
+				displayOptions: {
+					show: {
+						resource: ['phoneNumber'],
+						operation: ['updateDisplayName'],
+					},
+				},
+				default: '',
+				required: true,
+				description: 'The new display name. Meta reviews it before it takes effect.',
+			},
+			{
+				displayName: 'Settings (JSON)',
+				name: 'settings',
+				type: 'json',
+				displayOptions: {
+					show: {
+						resource: ['phoneNumber'],
+						operation: ['updatePhoneSettings'],
+					},
+				},
+				default: '{}',
+				required: true,
+				description: 'Phone number settings to change, as documented by Meta (for example calling settings)',
+			},
+			{
+				displayName: 'Templates (JSON)',
+				name: 'upsertTemplateData',
+				type: 'json',
+				displayOptions: {
+					show: {
+						resource: ['template'],
+						operation: ['upsertMessageTemplates'],
+					},
+				},
+				default: '{}',
+				required: true,
+				description: 'The request body for upserting authentication templates, as documented by Meta',
+			},
+			{
 				displayName: 'Call ID',
 				name: 'callId',
 				type: 'string',
@@ -2755,28 +2785,68 @@ export class Rinwllc implements INodeType {
 			{
 				displayName: 'SDP (Pre-Accept)',
 				name: 'sdpPreAccept',
-				type: 'json',
+				type: 'collection',
+				placeholder: 'Add Session Field',
 				displayOptions: {
 					show: {
 						resource: ['call'],
 						operation: ['preAcceptCall'],
 					},
 				},
-				default: '',
-				description: 'Optional SDP info (RFC 8866)',
+				default: {},
+				description: 'Session description (RFC 8866) for the pre-accept',
+				options: [
+					{
+						displayName: 'SDP',
+						name: 'sdp',
+						type: 'string',
+						typeOptions: { rows: 4 },
+						default: '',
+					},
+					{
+						displayName: 'SDP Type',
+						name: 'sdp_type',
+						type: 'options',
+						options: [
+							{ name: 'Answer', value: 'answer' },
+							{ name: 'Offer', value: 'offer' },
+						],
+						default: 'answer',
+					},
+				],
 			},
 			{
 				displayName: 'SDP Answer',
 				name: 'sdpAnswer',
-				type: 'json',
+				type: 'collection',
+				placeholder: 'Add Session Field',
 				displayOptions: {
 					show: {
 						resource: ['call'],
 						operation: ['acceptCall'],
 					},
 				},
-				default: '',
-				description: 'Optional SDP answer',
+				default: {},
+				description: 'Session description (RFC 8866) answering the call offer',
+				options: [
+					{
+						displayName: 'SDP',
+						name: 'sdp',
+						type: 'string',
+						typeOptions: { rows: 4 },
+						default: '',
+					},
+					{
+						displayName: 'SDP Type',
+						name: 'sdp_type',
+						type: 'options',
+						options: [
+							{ name: 'Answer', value: 'answer' },
+							{ name: 'Offer', value: 'offer' },
+						],
+						default: 'answer',
+					},
+				],
 			},
 			{
 				displayName: 'Callback Data',
@@ -2796,34 +2866,90 @@ export class Rinwllc implements INodeType {
 			// CONVERSATIONAL AUTOMATION FIELDS
 			// ========================================
 			{
-				displayName: 'Automation JSON',
-				name: 'automationJson',
-				type: 'json',
+				displayName: 'Enable Welcome Message',
+				name: 'enableAutomation',
+				type: 'boolean',
 				displayOptions: {
 					show: {
 						resource: ['businessProfile'],
 						operation: ['updateConversationalAutomation'],
 					},
 				},
-				default: '{"commands": [], "prompts": []}',
-				description: 'Commands and ice breakers configuration',
+				default: false,
+				description: 'Whether to send the welcome message when a user opens the chat for the first time',
+			},
+			{
+				displayName: 'Prompts',
+				name: 'automationCommands',
+				type: 'string',
+				displayOptions: {
+					show: {
+						resource: ['businessProfile'],
+						operation: ['updateConversationalAutomation'],
+					},
+				},
+				default: '',
+				placeholder: 'Help me get started, Track my order',
+				description: 'Ice breaker prompts, separated by commas',
 			},
 
 			// ========================================
 			// COMMERCE SETTINGS FIELDS
 			// ========================================
 			{
-				displayName: 'Commerce Settings JSON',
-				name: 'commerceSettingsJson',
-				type: 'json',
+				displayName: 'Cart Enabled',
+				name: 'cartEnabled',
+				type: 'boolean',
 				displayOptions: {
 					show: {
 						resource: ['businessProfile'],
 						operation: ['updateCommerceSettings'],
 					},
 				},
-				default: '{}',
-				description: 'Commerce settings configuration',
+				default: true,
+				description: 'Whether customers can add products to a cart',
+			},
+			{
+				displayName: 'Catalog Visible',
+				name: 'catalogVisible',
+				type: 'boolean',
+				displayOptions: {
+					show: {
+						resource: ['businessProfile'],
+						operation: ['updateCommerceSettings'],
+					},
+				},
+				default: true,
+				description: 'Whether the catalog is shown in the business profile',
+			},
+			{
+				displayName: 'Fields',
+				name: 'accountFields',
+				type: 'string',
+				displayOptions: {
+					show: {
+						resource: ['businessProfile'],
+						operation: ['getBusinessAccount'],
+					},
+				},
+				default: 'id,name,timezone_id',
+				description: 'Business account fields to return, separated by commas',
+			},
+			{
+				displayName: 'Public Key',
+				name: 'publicKey',
+				type: 'string',
+				displayOptions: {
+					show: {
+						resource: ['businessProfile'],
+						operation: ['setBusinessPublicKey'],
+					},
+				},
+				typeOptions: { rows: 6 },
+				default: '',
+				required: true,
+				placeholder: '-----BEGIN PUBLIC KEY-----',
+				description: 'The 2048-bit RSA public key in PEM format, used to encrypt Flows data',
 			},
 
 			// ========================================
@@ -3823,7 +3949,7 @@ export class Rinwllc implements INodeType {
 
 						const body: any = { enable_welcome_message: enabledValue };
 						if (commands) {
-							body.prompts = commands.split(',').map((c) => c.trim());
+							body.prompts = commands.split(',').map((c) => c.trim()).filter((c) => c);
 						}
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
@@ -3831,7 +3957,7 @@ export class Rinwllc implements INodeType {
 							'rinwllcApi',
 							{
 								method: 'POST',
-								url: `${baseUrl}/${phoneNumberId}/whatsapp_business_profile`,
+								url: `${baseUrl}/${phoneNumberId}/conversational_automation`,
 								body,
 								json: true,
 							},
@@ -3886,9 +4012,9 @@ export class Rinwllc implements INodeType {
 							'rinwllcApi',
 							{
 								method: 'POST',
-								url: `${baseUrl}/${businessAccountId}/client_whatsapp_business_public_key`,
+								url: `${baseUrl}/${phoneNumberId}/whatsapp_business_encryption`,
 								body: {
-									public_key: publicKey,
+									business_public_key: publicKey,
 								},
 								json: true,
 							},
@@ -4005,7 +4131,7 @@ export class Rinwllc implements INodeType {
 							'rinwllcApi',
 							{
 								method: 'GET',
-								url: `${baseUrl}/${phoneNumberId}/whatsapp_business_profile`,
+								url: `${baseUrl}/${phoneNumberId}/settings`,
 								json: true,
 							},
 						);
@@ -4018,7 +4144,7 @@ export class Rinwllc implements INodeType {
 							'rinwllcApi',
 							{
 								method: 'POST',
-								url: `${baseUrl}/${phoneNumberId}/whatsapp_business_profile`,
+								url: `${baseUrl}/${phoneNumberId}/settings`,
 								body: settingsObj,
 								json: true,
 							},
@@ -4033,19 +4159,21 @@ export class Rinwllc implements INodeType {
 								method: 'POST',
 								url: `${baseUrl}/${phoneNumberId}`,
 								body: {
-									display_name: displayName,
+									messaging_product: 'whatsapp',
+									new_display_name: displayName,
 								},
 								json: true,
 							},
 						);
 					} else if (operation === 'updateConversationalAutomation') {
 						const enableWelcome = this.getNodeParameter('enableWelcomeMessage', i, false) as boolean;
-						const promptsJson = this.getNodeParameter('prompts', i, '') as string;
+						const promptsValue = this.getNodeParameter('prompts', i, []) as string[] | string;
+						const prompts = typeof promptsValue === 'string' ? (promptsValue ? JSON.parse(promptsValue) : []) : promptsValue.filter((x) => x);
 						const commands = this.getNodeParameter('commands', i, '') as string;
 
 						const body: any = {};
 						if (enableWelcome !== null) body.enable_welcome_message = enableWelcome;
-						if (promptsJson) body.prompts = JSON.parse(promptsJson);
+						if (prompts.length > 0) body.prompts = prompts;
 						if (commands) body.commands = commands;
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
@@ -4289,7 +4417,7 @@ export class Rinwllc implements INodeType {
 
 						// Generate complete Flow JSON with version and routing
 						responseData = {
-							version: '5.0',
+							version: '7.3',
 							data_api_version: '3.0',
 							routing_model: templateConfig.routing_model || {},
 							screens: templateConfig.screens || [],
@@ -4408,9 +4536,9 @@ export class Rinwllc implements INodeType {
 						);
 					} else if (operation === 'acceptCall') {
 						const callId = this.getNodeParameter('callId', i) as string;
-						const sdpAnswerJson = this.getNodeParameter('sdpAnswer', i, '{}') as string;
+						const sdpAnswerValue = this.getNodeParameter('sdpAnswer', i, {}) as IDataObject | string;
 						const callbackData = this.getNodeParameter('callbackData', i, '') as string;
-						const sdpAnswer = JSON.parse(sdpAnswerJson);
+						const sdpAnswer = typeof sdpAnswerValue === 'string' ? JSON.parse(sdpAnswerValue || '{}') : sdpAnswerValue;
 
 						const body: any = {
 							messaging_product: 'whatsapp',
@@ -4453,7 +4581,8 @@ export class Rinwllc implements INodeType {
 						);
 					} else if (operation === 'preAcceptCall') {
 						const callId = this.getNodeParameter('callId', i) as string;
-						const sdpPreAccept = this.getNodeParameter('sdpPreAccept', i, '') as string;
+						const sdpPreAcceptValue = this.getNodeParameter('sdpPreAccept', i, {}) as IDataObject | string;
+						const sdpPreAccept = typeof sdpPreAcceptValue === 'string' ? JSON.parse(sdpPreAcceptValue || '{}') : sdpPreAcceptValue;
 
 						const body: any = {
 							messaging_product: 'whatsapp',
@@ -4461,8 +4590,8 @@ export class Rinwllc implements INodeType {
 							action: 'pre_accept',
 						};
 
-						if (sdpPreAccept) {
-							body.session = JSON.parse(sdpPreAccept);
+						if (Object.keys(sdpPreAccept).length > 0) {
+							body.session = sdpPreAccept;
 						}
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
