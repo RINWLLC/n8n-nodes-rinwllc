@@ -5,3 +5,4 @@ export { RinwllcFlowTrigger } from './nodes/RinwllcFlowTrigger/RinwllcFlowTrigge
 export { RinwKpiApi } from './credentials/RinwKpiApi.credentials';
 export { RinwKpi } from './nodes/RinwKpi/RinwKpi.node';
 export { RinwKpiTrigger } from './nodes/RinwKpiTrigger/RinwKpiTrigger.node';
+export { RinwTrigger } from './nodes/RinwTrigger/RinwTrigger.node';

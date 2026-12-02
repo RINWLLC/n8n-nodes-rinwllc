@@ -1,6 +1,6 @@
-import type { IDataObject, IExecuteFunctions, ILoadOptionsFunctions, INodePropertyOptions, IPollFunctions } from 'n8n-workflow';
+import type { IDataObject, IExecuteFunctions, IHookFunctions, ILoadOptionsFunctions, INodePropertyOptions, IPollFunctions } from 'n8n-workflow';
 
-type Ctx = IExecuteFunctions | ILoadOptionsFunctions | IPollFunctions;
+type Ctx = IExecuteFunctions | ILoadOptionsFunctions | IPollFunctions | IHookFunctions;
 
 /** One call to the RINW KPI API (api.rinw.sa/v1) with the node's credential. */
 export async function kpiRequest(this: Ctx, method: 'GET' | 'POST', path: string, qs?: IDataObject, body?: IDataObject): Promise<any> {

@@ -1,6 +1,6 @@
 {
   "name": "@rinwllc/n8n-nodes-rinwllc",
-  "version": "3.1.9",
+  "version": "3.2.0",
   "description": "RINW Company - WhatsApp Cloud API integration for n8n. Send messages, media, templates, and manage business communications",
   "keywords": [
     "n8n-community-node-package",
@@ -9,6 +9,7 @@
     "messaging",
     "business-communications",
     "cloud-api",
+    "webhooks",
     "saudi-arabia"
   ],
   "license": "MIT",
@@ -42,7 +43,8 @@
       "dist/nodes/RinwllcTrigger/RinwllcTrigger.node.js",
       "dist/nodes/RinwllcFlowTrigger/RinwllcFlowTrigger.node.js",
       "dist/nodes/RinwKpi/RinwKpi.node.js",
-      "dist/nodes/RinwKpiTrigger/RinwKpiTrigger.node.js"
+      "dist/nodes/RinwKpiTrigger/RinwKpiTrigger.node.js",
+      "dist/nodes/RinwTrigger/RinwTrigger.node.js"
     ]
   },
   "devDependencies": {
