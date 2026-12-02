@@ -64,7 +64,7 @@ The nodes use the RINW KPI API. Authenticate with `Authorization: Bearer <key>`.
    - **Access Token**: Your access token
    - **Phone Number ID**: Your phone number ID
    - **Business Account ID**: (Optional) Your business account ID
-   - **API Version**: v24.0 (the default)
+   - **API Version**: v27.0 (the default)
 
 ## Features
 

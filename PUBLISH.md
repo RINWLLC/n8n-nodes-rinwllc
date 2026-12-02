@@ -92,7 +92,7 @@ After successful publication:
 ## API Integration
 
 This node integrates with **WhatsApp Cloud API** via:
-- Base URL: `https://graph.facebook.com/v24.0` (the credential default)
+- Base URL: `https://graph.facebook.com/v27.0` (the credential default)
 - Authentication: Bearer token
 - Messaging endpoint: `/messages`
 
