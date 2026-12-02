@@ -573,12 +573,6 @@ export class Rinwllc implements INodeType {
 						action: 'Deprecate flow',
 					},
 					{
-						name: 'Exchange Data',
-						value: 'exchangeData',
-						description: 'Send data to Flow using Data Exchange API',
-						action: 'Exchange data with flow',
-					},
-					{
 						name: 'Generate Flow JSON Template',
 						value: 'generateFlowTemplate',
 						description: 'Generate Flow JSON template with screens and components',
@@ -2281,19 +2275,6 @@ export class Rinwllc implements INodeType {
 			// CONVERSATIONAL AUTOMATION FIELDS
 			// ========================================
 			{
-				displayName: 'Enable Welcome Message',
-				name: 'enableWelcomeMessage',
-				type: 'boolean',
-				displayOptions: {
-					show: {
-						resource: ['phoneNumber'],
-						operation: ['updateConversationalAutomation'],
-					},
-				},
-				default: false,
-				description: 'Whether to enable welcome message',
-			},
-			{
 				displayName: 'Prompts (Ice Breakers)',
 				name: 'prompts',
 				type: 'string',
@@ -2324,15 +2305,39 @@ export class Rinwllc implements INodeType {
 			{
 				displayName: 'Commands',
 				name: 'commands',
-				type: 'string',
+				type: 'fixedCollection',
+				typeOptions: { multipleValues: true },
+				placeholder: 'Add Command',
 				displayOptions: {
 					show: {
 						resource: ['phoneNumber'],
 						operation: ['updateConversationalAutomation'],
 					},
 				},
-				default: '',
-				description: 'Commands configuration string',
+				default: {},
+				description: 'Commands users see when they type a forward slash (up to 30)',
+				options: [
+					{
+						name: 'command',
+						displayName: 'Command',
+						values: [
+							{
+								displayName: 'Description',
+								name: 'command_description',
+								type: 'string',
+								default: '',
+								description: 'Hint shown next to the command (up to 256 characters)',
+							},
+							{
+								displayName: 'Name',
+								name: 'command_name',
+								type: 'string',
+								default: '',
+								description: 'The command, without the slash (up to 32 characters)',
+							},
+						],
+					},
+				],
 			},
 
 			{
@@ -2445,11 +2450,13 @@ export class Rinwllc implements INodeType {
 					},
 				},
 				options: [
-					{ name: 'Opens', value: 'FLOW_OPENS' },
-					{ name: 'Completions', value: 'FLOW_COMPLETIONS' },
-					{ name: 'Errors', value: 'FLOW_ERRORS' },
+					{ name: 'Endpoint Availability', value: 'ENDPOINT_AVAILABILITY' },
+					{ name: 'Endpoint Request Count', value: 'ENDPOINT_REQUEST_COUNT' },
+					{ name: 'Endpoint Request Error', value: 'ENDPOINT_REQUEST_ERROR' },
+					{ name: 'Endpoint Request Error Rate', value: 'ENDPOINT_REQUEST_ERROR_RATE' },
+					{ name: 'Endpoint Request Latency (Seconds, Ceiling)', value: 'ENDPOINT_REQUEST_LATENCY_SECONDS_CEIL' },
 				],
-				default: 'FLOW_OPENS',
+				default: 'ENDPOINT_REQUEST_COUNT',
 				required: true,
 				description: 'Type of metric to retrieve',
 			},
@@ -2464,11 +2471,11 @@ export class Rinwllc implements INodeType {
 					},
 				},
 				options: [
-					{ name: 'Daily', value: 'DAILY' },
-					{ name: 'Weekly', value: 'WEEKLY' },
-					{ name: 'Monthly', value: 'MONTHLY' },
+					{ name: 'Day', value: 'DAY' },
+					{ name: 'Hour', value: 'HOUR' },
+					{ name: 'Lifetime', value: 'LIFETIME' },
 				],
-				default: 'DAILY',
+				default: 'DAY',
 				required: true,
 				description: 'Granularity of metrics',
 			},
@@ -2539,120 +2546,6 @@ export class Rinwllc implements INodeType {
 				default: '',
 				required: true,
 				description: 'Comma-separated list of flow names to migrate',
-			},
-			{
-				displayName: 'Flow ID',
-				name: 'exchangeFlowId',
-				type: 'string',
-				displayOptions: {
-					show: {
-						resource: ['flow'],
-						operation: ['exchangeData'],
-					},
-				},
-				default: '',
-				required: true,
-				description: 'Flow ID to exchange data with',
-			},
-			{
-				displayName: 'Data',
-				name: 'exchangeData',
-				type: 'json',
-				displayOptions: {
-					show: {
-						resource: ['flow'],
-						operation: ['exchangeData'],
-					},
-				},
-				default: '{}',
-				required: true,
-				description: 'JSON data to send to the Flow',
-			},
-			{
-				displayName: 'Send Message After Exchange',
-				name: 'sendAfterExchange',
-				type: 'boolean',
-				displayOptions: {
-					show: {
-						resource: ['flow'],
-						operation: ['exchangeData'],
-					},
-				},
-				default: true,
-				description: 'Whether to automatically send a Flow message after data exchange',
-			},
-			{
-				displayName: 'Recipient Phone',
-				name: 'exchangeRecipient',
-				type: 'string',
-				displayOptions: {
-					show: {
-						resource: ['flow'],
-						operation: ['exchangeData'],
-						sendAfterExchange: [true],
-					},
-				},
-				default: '',
-				required: true,
-				description: 'Phone number to send the Flow message to (without +)',
-			},
-			{
-				displayName: 'Body Text',
-				name: 'exchangeBodyText',
-				type: 'string',
-				displayOptions: {
-					show: {
-						resource: ['flow'],
-						operation: ['exchangeData'],
-						sendAfterExchange: [true],
-					},
-				},
-				default: 'Please complete this form',
-				required: true,
-				description: 'Body text for the Flow message',
-			},
-			{
-				displayName: 'Flow CTA',
-				name: 'exchangeFlowCta',
-				type: 'string',
-				displayOptions: {
-					show: {
-						resource: ['flow'],
-						operation: ['exchangeData'],
-						sendAfterExchange: [true],
-					},
-				},
-				default: 'Open',
-				required: true,
-				description: 'Call-to-action button text (max 20 characters)',
-			},
-			{
-				displayName: 'Header Text',
-				name: 'exchangeHeaderText',
-				type: 'string',
-				displayOptions: {
-					show: {
-						resource: ['flow'],
-						operation: ['exchangeData'],
-						sendAfterExchange: [true],
-					},
-				},
-				default: '',
-				description: 'Optional header text',
-			},
-			{
-				displayName: 'Footer Text',
-				name: 'exchangeFooterText',
-				type: 'string',
-				displayOptions: {
-					show: {
-						resource: ['flow'],
-						operation: ['exchangeData'],
-						sendAfterExchange: [true],
-					},
-				},
-				default: '',
-				description: 'Optional footer text',
 			},
 
 			{
@@ -2782,6 +2675,21 @@ export class Rinwllc implements INodeType {
 				description: 'The request body for upserting authentication templates, as documented by Meta',
 			},
 			{
+				displayName: 'User Phone Number',
+				name: 'permissionUserWaId',
+				type: 'string',
+				displayOptions: {
+					show: {
+						resource: ['call'],
+						operation: ['getCallPermissions'],
+					},
+				},
+				default: '',
+				required: true,
+				placeholder: '9665XXXXXXXX',
+				description: 'WhatsApp phone number of the user whose call permission to read',
+			},
+			{
 				displayName: 'Call ID',
 				name: 'callId',
 				type: 'string',
@@ -2878,19 +2786,6 @@ export class Rinwllc implements INodeType {
 			// ========================================
 			// CONVERSATIONAL AUTOMATION FIELDS
 			// ========================================
-			{
-				displayName: 'Enable Welcome Message',
-				name: 'enableAutomation',
-				type: 'boolean',
-				displayOptions: {
-					show: {
-						resource: ['businessProfile'],
-						operation: ['updateConversationalAutomation'],
-					},
-				},
-				default: false,
-				description: 'Whether to send the welcome message when a user opens the chat for the first time',
-			},
 			{
 				displayName: 'Prompts',
 				name: 'automationCommands',
@@ -3957,10 +3852,9 @@ export class Rinwllc implements INodeType {
 							},
 						);
 					} else if (operation === 'updateConversationalAutomation') {
-						const enabledValue = this.getNodeParameter('enableAutomation', i) as boolean;
-						const commands = this.getNodeParameter('automationCommands', i, '') as string;
+												const commands = this.getNodeParameter('automationCommands', i, '') as string;
 
-						const body: any = { enable_welcome_message: enabledValue };
+						const body: any = {};
 						if (commands) {
 							body.prompts = commands.split(',').map((c) => c.trim()).filter((c) => c);
 						}
@@ -4062,7 +3956,7 @@ export class Rinwllc implements INodeType {
 							this,
 							'rinwllcApi',
 							{
-								method: 'DELETE',
+								method: 'POST',
 								url: `${baseUrl}/${businessAccountId}/subscribed_apps`,
 								json: true,
 							},
@@ -4179,8 +4073,7 @@ export class Rinwllc implements INodeType {
 							},
 						);
 					} else if (operation === 'updateConversationalAutomation') {
-						const enableWelcome = this.getNodeParameter('enableWelcomeMessage', i, false) as boolean;
-						const promptsValue = this.getNodeParameter('prompts', i, []) as string[] | string;
+												const promptsValue = this.getNodeParameter('prompts', i, []) as string[] | string;
 						const clearPrompts = this.getNodeParameter('clearPrompts', i, false) as boolean;
 						// A saved JSON text (workflows from before 3.1.4) is sent as written, including an empty list.
 						const prompts: string[] | undefined = clearPrompts
@@ -4188,12 +4081,15 @@ export class Rinwllc implements INodeType {
 							: typeof promptsValue === 'string'
 								? (promptsValue ? JSON.parse(promptsValue) : undefined)
 								: promptsValue.filter((x) => x).length > 0 ? promptsValue.filter((x) => x) : undefined;
-						const commands = this.getNodeParameter('commands', i, '') as string;
+						const commandsValue = this.getNodeParameter('commands', i, {}) as IDataObject | string;
+						// A saved text (workflows from before 3.1.6) is sent as written.
+						const commandList = typeof commandsValue === 'string' ? [] : ((commandsValue.command as IDataObject[]) ?? []);
+						// Typed commands go as the array Meta documents: [{ command_name, command_description }].
+						const commands: string | IDataObject[] = typeof commandsValue === 'string' ? commandsValue : commandList;
 
 						const body: any = {};
-						if (enableWelcome !== null) body.enable_welcome_message = enableWelcome;
-						if (prompts !== undefined) body.prompts = prompts;
-						if (commands) body.commands = commands;
+												if (prompts !== undefined) body.prompts = prompts;
+						if (commands.length > 0) body.commands = commands;
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
@@ -4214,10 +4110,12 @@ export class Rinwllc implements INodeType {
 							'rinwllcApi',
 							{
 								method: 'POST',
-								url: `${baseUrl}/${phoneNumberId}/subscribed_apps`,
+								url: `${baseUrl}/${phoneNumberId}`,
 								body: {
-									override_callback_uri: callbackUrl,
-									verify_token: verifyToken,
+									webhook_configuration: {
+										override_callback_uri: callbackUrl,
+										verify_token: verifyToken,
+									},
 								},
 								json: true,
 							},
@@ -4227,8 +4125,9 @@ export class Rinwllc implements INodeType {
 							this,
 							'rinwllcApi',
 							{
-								method: 'DELETE',
-								url: `${baseUrl}/${phoneNumberId}/subscribed_apps`,
+								method: 'POST',
+								url: `${baseUrl}/${phoneNumberId}`,
+								body: { webhook_configuration: { override_callback_uri: '' } },
 								json: true,
 							},
 						);
@@ -4369,19 +4268,17 @@ export class Rinwllc implements INodeType {
 						const sinceDate = this.getNodeParameter('sinceDate', i, '') as string;
 						const untilDate = this.getNodeParameter('untilDate', i, '') as string;
 
-						const qs: any = {
-							metric: metricName,
-							granularity,
-						};
-						if (sinceDate) qs.since = new Date(sinceDate).toISOString().split('T')[0];
-						if (untilDate) qs.until = new Date(untilDate).toISOString().split('T')[0];
+						let metricField = `metric.name(${metricName}).granularity(${granularity})`;
+						if (sinceDate) metricField += `.since(${new Date(sinceDate).toISOString().split('T')[0]})`;
+						if (untilDate) metricField += `.until(${new Date(untilDate).toISOString().split('T')[0]})`;
+						const qs = { fields: metricField };
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
 							'rinwllcApi',
 							{
 								method: 'GET',
-								url: `${baseUrl}/${metricsFlowId}/metrics`,
+								url: `${baseUrl}/${metricsFlowId}`,
 								qs,
 								json: true,
 							},
@@ -4437,95 +4334,10 @@ export class Rinwllc implements INodeType {
 						// Generate complete Flow JSON with version and routing
 						responseData = {
 							version: '7.3',
-							data_api_version: '3.0',
+							data_api_version: '4.0',
 							routing_model: templateConfig.routing_model || {},
 							screens: templateConfig.screens || [],
 						};
-					} else if (operation === 'exchangeData') {
-						const exchangeFlowId = this.getNodeParameter('exchangeFlowId', i) as string;
-						const exchangeDataStr = this.getNodeParameter('exchangeData', i) as string;
-						const sendAfterExchange = this.getNodeParameter('sendAfterExchange', i) as boolean;
-
-						let exchangeDataObj;
-						try {
-							exchangeDataObj = JSON.parse(exchangeDataStr);
-						} catch (error) {
-							const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-							throw new NodeOperationError(
-								this.getNode(),
-								`Invalid JSON in Exchange Data: ${errorMessage}`,
-								{ itemIndex: i }
-							);
-						}
-
-						// First, exchange data with the Flow
-						responseData = await this.helpers.httpRequestWithAuthentication.call(
-							this,
-							'rinwllcApi',
-							{
-								method: 'POST',
-								url: `${baseUrl}/${exchangeFlowId}/data_exchange`,
-								body: exchangeDataObj,
-								json: true,
-							},
-						);
-
-						// If sendAfterExchange is true, also send the Flow message
-						if (sendAfterExchange) {
-							const exchangeRecipient = this.getNodeParameter('exchangeRecipient', i) as string;
-							const exchangeBodyText = this.getNodeParameter('exchangeBodyText', i) as string;
-							const exchangeFlowCta = this.getNodeParameter('exchangeFlowCta', i) as string;
-							const exchangeHeaderText = this.getNodeParameter('exchangeHeaderText', i, '') as string;
-							const exchangeFooterText = this.getNodeParameter('exchangeFooterText', i, '') as string;
-
-							const messageBody: any = {
-								messaging_product: 'whatsapp',
-								recipient_type: 'individual',
-								to: exchangeRecipient,
-								type: 'interactive',
-								interactive: {
-									type: 'flow',
-									body: { text: exchangeBodyText },
-									action: {
-										name: 'flow',
-										parameters: {
-											flow_message_version: '3',
-											flow_token: exchangeFlowId,
-											flow_id: exchangeFlowId,
-											flow_cta: exchangeFlowCta,
-											flow_action: 'data_exchange',
-											flow_action_payload: exchangeDataObj,
-											mode: 'published',
-										},
-									},
-								},
-							};
-
-							if (exchangeHeaderText) {
-								messageBody.interactive.header = { type: 'text', text: exchangeHeaderText };
-							}
-							if (exchangeFooterText) {
-								messageBody.interactive.footer = { text: exchangeFooterText };
-							}
-
-							// Send the Flow message
-							const messageResponse = await this.helpers.httpRequestWithAuthentication.call(
-								this,
-								'rinwllcApi',
-								{
-									method: 'POST',
-									url: `${baseUrl}/${phoneNumberId}/messages`,
-									body: messageBody,
-									json: true,
-								},
-							);
-
-							// Return both exchange response and message response
-							responseData = {
-								dataExchange: responseData,
-								message: messageResponse,
-							};
-						}
 					}
 				}
 
@@ -4658,12 +4470,14 @@ export class Rinwllc implements INodeType {
 							},
 						);
 					} else if (operation === 'getCallPermissions') {
+						const permissionUser = this.getNodeParameter('permissionUserWaId', i) as string;
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
 							'rinwllcApi',
 							{
 								method: 'GET',
-								url: `${baseUrl}/${phoneNumberId}/whatsapp_business_call_permissions`,
+								url: `${baseUrl}/${phoneNumberId}/call_permissions`,
+								qs: { user_wa_id: permissionUser },
 								json: true,
 							},
 						);

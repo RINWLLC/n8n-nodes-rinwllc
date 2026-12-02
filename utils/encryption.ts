@@ -37,7 +37,7 @@ export function decryptFlowRequest(
 	const encryptedFlowDataTag = flowData.slice(-16);
 
 	// Decrypt flow data using AES-GCM
-	const decipher = crypto.createDecipheriv('aes-256-gcm', aesKey, iv);
+	const decipher = crypto.createDecipheriv(`aes-${aesKey.length * 8}-gcm` as crypto.CipherGCMTypes, aesKey, iv);
 	decipher.setAuthTag(encryptedFlowDataTag);
 
 	let decryptedData = decipher.update(encryptedFlowDataBody, undefined, 'utf8');
@@ -62,7 +62,7 @@ export function encryptFlowResponse(response: any, aesKey: Buffer, iv: Buffer): 
 	}
 
 	// Encrypt response using AES-GCM with flipped IV
-	const cipher = crypto.createCipheriv('aes-256-gcm', aesKey, flippedIv);
+	const cipher = crypto.createCipheriv(`aes-${aesKey.length * 8}-gcm` as crypto.CipherGCMTypes, aesKey, flippedIv);
 	
 	const responseJson = JSON.stringify(response);
 	let encrypted = cipher.update(responseJson, 'utf8');
@@ -88,8 +88,8 @@ export function validateWebhookSignature(
 	hmac.update(body);
 	const calculatedSignature = 'sha256=' + hmac.digest('hex');
 	
-	return crypto.timingSafeEqual(
-		Buffer.from(signature),
-		Buffer.from(calculatedSignature),
-	);
+	const given = Buffer.from(signature);
+	const expected = Buffer.from(calculatedSignature);
+	// timingSafeEqual throws on different lengths; a wrong-length signature is simply invalid.
+	return given.length === expected.length && crypto.timingSafeEqual(given, expected);
 }
