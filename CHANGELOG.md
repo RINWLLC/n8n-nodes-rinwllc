@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.2.0] - 2026-12-02
+
+### Added
+- **RINW Trigger**: a webhook trigger that starts a workflow the moment RINW sends an event: **Response Created**, **Response Reviewed**, **Message Status** (WhatsApp delivery status of messages your account sent), **Campaign Completed** and **Reminder Confirmed**. When the workflow is activated it registers its address with the RINW API (`POST /v1/webhooks`, with the RINW KPI API credential) and keeps the signing secret. When the workflow is deactivated it deletes the webhook. Each request is checked against the `X-RINW-Signature` HMAC before the workflow runs, and a request with a wrong signature gets 401. It needs an n8n instance reachable at a public https address.
+
 ## [3.1.9] - 2026-12-02
 
 ### Added
