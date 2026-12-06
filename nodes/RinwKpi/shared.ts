@@ -3,7 +3,7 @@ import type { IDataObject, IExecuteFunctions, IHookFunctions, ILoadOptionsFuncti
 type Ctx = IExecuteFunctions | ILoadOptionsFunctions | IPollFunctions | IHookFunctions;
 
 /** One call to the RINW KPI API (api.rinw.sa/v1) with the node's credential. */
-export async function kpiRequest(this: Ctx, method: 'GET' | 'POST', path: string, qs?: IDataObject, body?: IDataObject): Promise<any> {
+export async function kpiRequest(this: Ctx, method: 'GET' | 'POST', path: string, qs?: IDataObject, body?: IDataObject): Promise<IDataObject> {
 	const { baseUrl } = await this.getCredentials('rinwKpiApi');
 	return this.helpers.httpRequestWithAuthentication.call(this, 'rinwKpiApi', {
 		method,

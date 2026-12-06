@@ -7,63 +7,24 @@
 ✅ RINW Company information included
 ✅ MIT License applied
 
-## Project Structure
-
-```
-@rinwllc/n8n-nodes-rinwllc/
-├── credentials/
-│   └── RinwllcApi.credentials.ts    # API credentials configuration
-├── nodes/
-│   └── Rinwllc/
-│       ├── Rinwllc.node.ts          # Main node implementation
-│       └── rinwllc.svg              # Node icon
-├── package.json                      # NPM package configuration
-├── tsconfig.json                     # TypeScript configuration
-├── README.md                         # Documentation
-├── LICENSE                          # MIT License
-└── .gitignore                       # Git ignore rules
-```
-
-## Build and Publish Steps
-
-### 1. Install Dependencies
+## Build and Check
 
 ```bash
-cd n8n-nodes-rinwllc
-npm install
+npm ci --ignore-scripts
+npm run lint    # n8n-node lint (n8n's community node rules, strict mode)
+npm run build   # n8n-node build: compiles TypeScript and copies icons and codex files to dist/
+npx @n8n/scan-community-package ./   # n8n's verification scan (local leg)
 ```
 
-### 2. Build the Project
+## Publish
 
-```bash
-npm run build
-```
+Packages are published only by GitHub Actions with an npm provenance statement, as n8n requires for verified community nodes (https://docs.n8n.io/connect/create-nodes/deploy-your-node/submit-community-nodes).
 
-This will compile TypeScript files to JavaScript in the `dist/` directory.
+1. Bump `version` in `package.json` and add the entry to `CHANGELOG.md` in a pull request.
+2. After the pull request is merged, push a tag `v<version>` on `main`.
+3. `.github/workflows/publish.yml` runs `npm run release`, which lints, builds and publishes with provenance through npm trusted publishing (OIDC).
 
-### 3. Test Locally (Optional)
-
-Link the package locally to test in your n8n instance:
-
-```bash
-npm link
-cd ~/.n8n/custom
-npm link @rinwllc/n8n-nodes-rinwllc
-```
-
-### 4. Login to NPM
-
-```bash
-npm login
-```
-
-### 5. Publish to NPM
-
-```bash
-npm publish
-```
-
-The package will be available at: **https://www.npmjs.com/package/@rinwllc/n8n-nodes-rinwllc**
+`npm publish` from a local machine is blocked by `prepublishOnly` (`n8n-node prerelease`).
 
 ## Post-Publishing
 

@@ -1,6 +1,8 @@
 import {
 	IDataObject,
 	IExecuteFunctions,
+	IHttpRequestOptions,
+	IHttpRequestMethods,
 	JsonObject,
 	INodeExecutionData,
 	INodeType,
@@ -2988,7 +2990,7 @@ export class Rinwllc implements INodeType {
 				const resource = this.getNodeParameter('resource', i) as string;
 				const operation = this.getNodeParameter('operation', i) as string;
 
-				let responseData: any;
+				let responseData: IDataObject | undefined;
 
 				// ========================================
 				// MESSAGE RESOURCE
@@ -3000,7 +3002,7 @@ export class Rinwllc implements INodeType {
 						trackingData?: string;
 					};
 
-					let body: any = {
+					let body: IDataObject = {
 						messaging_product: 'whatsapp',
 						recipient_type: 'individual',
 						to: to,
@@ -3046,10 +3048,10 @@ export class Rinwllc implements INodeType {
 						};
 
 						if (headerText) {
-							body.interactive.header = { type: 'text', text: headerText };
+							(body.interactive as IDataObject).header = { type: 'text', text: headerText };
 						}
 						if (footerText) {
-							body.interactive.footer = { text: footerText };
+							(body.interactive as IDataObject).footer = { text: footerText };
 						}
 					} else if (operation === 'sendInteractiveList') {
 						const bodyText = this.getNodeParameter('bodyText', i) as string;
@@ -3085,10 +3087,10 @@ export class Rinwllc implements INodeType {
 						};
 
 						if (headerText) {
-							body.interactive.header = { type: 'text', text: headerText };
+							(body.interactive as IDataObject).header = { type: 'text', text: headerText };
 						}
 						if (footerText) {
-							body.interactive.footer = { text: footerText };
+							(body.interactive as IDataObject).footer = { text: footerText };
 						}
 					} else if (operation === 'sendFlow') {
 						const flowId = this.getNodeParameter('flowId', i) as string;
@@ -3131,10 +3133,10 @@ export class Rinwllc implements INodeType {
 						};
 
 						if (headerText) {
-							body.interactive.header = { type: 'text', text: headerText };
+							(body.interactive as IDataObject).header = { type: 'text', text: headerText };
 						}
 						if (footerText) {
-							body.interactive.footer = { text: footerText };
+							(body.interactive as IDataObject).footer = { text: footerText };
 						}
 					} else if (operation === 'sendLocation') {
 						const latitude = this.getNodeParameter('latitude', i) as number;
@@ -3197,8 +3199,8 @@ export class Rinwllc implements INodeType {
 						const bodyJson = this.getNodeParameter('rawBody', i, '{}') as string;
 						const requestBody = JSON.parse(bodyJson);
 
-						const requestOptions: any = {
-							method,
+						const requestOptions: IHttpRequestOptions = {
+							method: method as IHttpRequestMethods,
 							url: `${baseUrl}${endpoint}`,
 							json: true,
 						};
@@ -3263,7 +3265,7 @@ export class Rinwllc implements INodeType {
 							},
 						);
 						// Skip the normal message sending below
-						returnData.push({ json: responseData, pairedItem: { item: i } });
+						returnData.push({ json: responseData as IDataObject, pairedItem: { item: i } });
 						continue;
 					} else if (operation === 'requestLocation') {
 						const requestLocationBody = this.getNodeParameter('requestLocationBody', i) as string;
@@ -3357,7 +3359,7 @@ export class Rinwllc implements INodeType {
 							trackingData?: string;
 						};
 
-						let mediaObj: any = {};
+						const mediaObj: IDataObject = {};
 						if (mediaSource === 'url') {
 							const mediaUrl = this.getNodeParameter('mediaUrl', i) as string;
 							mediaObj.link = mediaUrl;
@@ -3366,7 +3368,7 @@ export class Rinwllc implements INodeType {
 							mediaObj.id = mediaId;
 						}
 
-						const body: any = {
+						const body: IDataObject = {
 							messaging_product: 'whatsapp',
 							recipient_type: 'individual',
 							to,
@@ -3505,7 +3507,7 @@ export class Rinwllc implements INodeType {
 						const fileBinaryProperty = this.getNodeParameter('fileBinaryProperty', i) as string;
 						const fileOffset = this.getNodeParameter('fileOffset', i, 0) as number;
 
-						const binaryData = this.helpers.assertBinaryData(i, fileBinaryProperty);
+						this.helpers.assertBinaryData(i, fileBinaryProperty);
 						const fileBuffer = await this.helpers.getBinaryDataBuffer(i, fileBinaryProperty);
 
 						responseData = await this.helpers.httpRequestWithAuthentication.call(
@@ -3561,7 +3563,7 @@ export class Rinwllc implements INodeType {
 						};
 
 						const components = (componentsData.componentValues || []).map((comp) => {
-							const component: any = { type: comp.type };
+							const component: IDataObject = { type: comp.type };
 							if (comp.type === 'button') {
 								component.sub_type = comp.subType;
 								component.index = comp.index?.toString() || '0';
@@ -3576,7 +3578,7 @@ export class Rinwllc implements INodeType {
 							return component;
 						});
 
-						const body: any = {
+						const body: IDataObject = {
 							messaging_product: 'whatsapp',
 							recipient_type: 'individual',
 							to,
@@ -3779,7 +3781,7 @@ export class Rinwllc implements INodeType {
 						const vertical = this.getNodeParameter('vertical', i, '') as string;
 						const websites = this.getNodeParameter('websites', i, '') as string;
 
-						const body: any = { messaging_product: 'whatsapp' };
+						const body: IDataObject = { messaging_product: 'whatsapp' };
 						if (about) body.about = about;
 						if (address) body.address = address;
 						if (description) body.description = description;
@@ -3818,7 +3820,7 @@ export class Rinwllc implements INodeType {
 												const enabledValue = this.getNodeParameter('enableAutomation', i, false) as boolean;
 						const commands = this.getNodeParameter('automationCommands', i, '') as string;
 
-						const body: any = { enable_welcome_message: enabledValue };
+						const body: IDataObject = { enable_welcome_message: enabledValue };
 						if (commands) {
 							body.prompts = commands.split(',').map((c) => c.trim()).filter((c) => c);
 						}
@@ -3850,7 +3852,7 @@ export class Rinwllc implements INodeType {
 						const catalogVisible = this.getNodeParameter('catalogVisible', i) as boolean;
 						const cartEnabled = this.getNodeParameter('cartEnabled', i) as boolean;
 
-						const body: any = {
+						const body: IDataObject = {
 							is_catalog_visible: catalogVisible,
 							is_cart_enabled: cartEnabled,
 						};
@@ -4057,7 +4059,7 @@ export class Rinwllc implements INodeType {
 								? (commandsValue ? parseSavedCommands(commandsValue) : undefined)
 								: commandList.length > 0 ? commandList : undefined;
 
-						const body: any = { enable_welcome_message: enableWelcome };
+						const body: IDataObject = { enable_welcome_message: enableWelcome };
 												if (prompts !== undefined) body.prompts = prompts;
 						if (commands !== undefined) body.commands = commands;
 
@@ -4319,7 +4321,7 @@ export class Rinwllc implements INodeType {
 						const callbackData = this.getNodeParameter('callbackData', i, '') as string;
 						const sdpAnswer = typeof sdpAnswerValue === 'string' ? JSON.parse(sdpAnswerValue || '{}') : sdpAnswerValue;
 
-						const body: any = {
+						const body: IDataObject = {
 							messaging_product: 'whatsapp',
 							call_id: callId,
 							action: 'accept',
@@ -4363,7 +4365,7 @@ export class Rinwllc implements INodeType {
 						const sdpPreAcceptValue = this.getNodeParameter('sdpPreAccept', i, {}) as IDataObject | string;
 						const sdpPreAccept = typeof sdpPreAcceptValue === 'string' ? JSON.parse(sdpPreAcceptValue || '{}') : sdpPreAcceptValue;
 
-						const body: any = {
+						const body: IDataObject = {
 							messaging_product: 'whatsapp',
 							call_id: callId,
 							action: 'pre_accept',
@@ -4597,7 +4599,7 @@ export class Rinwllc implements INodeType {
 				}
 
 				returnData.push({
-					json: responseData,
+					json: responseData as IDataObject,
 					pairedItem: i,
 				});
 			} catch (error) {

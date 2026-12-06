@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.2.1] - 2026-12-06
+
+### Fixed
+- n8n verification scan: the RINW Trigger codex file used the category "Marketing" (now "Marketing & Content") and a codex node name without the package scope (now `@rinwllc/n8n-nodes-rinwllc.rinwTrigger`).
+- `n8n-node lint` passes in strict mode: explicit types replace `any`, one unused variable removed. No behaviour changed.
+
+### Changed
+- The package is built and linted with n8n's `@n8n/node-cli` (`n8n-node build`, `n8n-node lint`), as n8n recommends for verified nodes.
+- Publishing runs `npm run release` in GitHub Actions (lint, build, publish with provenance); actions are pinned to commit SHAs; a CI workflow lints and builds every pull request. `package-lock.json` is committed so CI installs exactly the tested dependencies.
+
 ## [3.2.0] - 2026-12-02
 
 ### Added

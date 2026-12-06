@@ -1,4 +1,14 @@
 import * as crypto from 'crypto';
+import type { IDataObject } from 'n8n-workflow';
+
+/** A decrypted Flow data exchange request (fields per Meta's Flows endpoint guide). */
+export interface FlowRequest extends IDataObject {
+	version?: string;
+	action?: string;
+	screen?: string;
+	flow_token?: string;
+	data?: IDataObject;
+}
 
 /**
  * Decrypt a Flow request from WhatsApp
@@ -10,7 +20,7 @@ export function decryptFlowRequest(
 	initialVector: string,
 	privateKey: string,
 	privateKeyPassword?: string,
-): { decryptedData: any; aesKey: Buffer; iv: Buffer } {
+): { decryptedData: FlowRequest; aesKey: Buffer; iv: Buffer } {
 	// Decode base64 inputs
 	const flowData = Buffer.from(encryptedFlowData, 'base64');
 	const iv = Buffer.from(initialVector, 'base64');
@@ -54,7 +64,7 @@ export function decryptFlowRequest(
  * Encrypt a Flow response to send back to WhatsApp
  * Implementation based on: https://developers.facebook.com/docs/whatsapp/flows/guides/implementingyourflowendpoint
  */
-export function encryptFlowResponse(response: any, aesKey: Buffer, iv: Buffer): string {
+export function encryptFlowResponse(response: unknown, aesKey: Buffer, iv: Buffer): string {
 	// Flip IV bits (XOR with 0xFF)
 	const flippedIv = Buffer.alloc(iv.length);
 	for (let i = 0; i < iv.length; i++) {

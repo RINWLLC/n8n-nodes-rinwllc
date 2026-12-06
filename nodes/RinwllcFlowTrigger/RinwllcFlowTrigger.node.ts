@@ -10,7 +10,7 @@ import {
 	NodeOperationError,
 } from 'n8n-workflow';
 
-import { decryptFlowRequest, encryptFlowResponse } from '../../utils/encryption';
+import { decryptFlowRequest, encryptFlowResponse, type FlowRequest } from '../../utils/encryption';
 
 export class RinwllcFlowTrigger implements INodeType {
 	description: INodeTypeDescription = {
@@ -167,7 +167,7 @@ export class RinwllcFlowTrigger implements INodeType {
 		}
 
 		// Decrypt the Flow request
-		let decryptedData: any;
+		let decryptedData: FlowRequest;
 		let aesKey: Buffer;
 		let iv: Buffer;
 
