@@ -147,7 +147,9 @@ export class RinwllcTrigger implements INodeType {
 			const phoneNumberId = credentials.phoneNumberId as string;
 
 			try {
-				const update = body as any;
+				const update = body as {
+					entry?: Array<{ id?: string; changes?: Array<{ value?: { metadata?: { phone_number_id?: string } } }> }>;
+				};
 				const entry = update.entry?.[0];
 				
 				if (businessAccountId && entry?.id !== businessAccountId) {

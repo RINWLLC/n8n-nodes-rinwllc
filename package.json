@@ -1,6 +1,6 @@
 {
   "name": "@rinwllc/n8n-nodes-rinwllc",
-  "version": "3.2.0",
+  "version": "3.2.1",
   "description": "RINW Company - WhatsApp Cloud API integration for n8n. Send messages, media, templates, and manage business communications",
   "keywords": [
     "n8n-community-node-package",
@@ -24,16 +24,20 @@
   },
   "main": "dist/index.js",
   "scripts": {
-    "build": "tsc && node scripts/copy-icons.js",
-    "dev": "tsc --watch",
-    "lint": "tsc --noEmit",
-    "prepublishOnly": "npm run build"
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
   },
   "files": [
     "dist"
   ],
   "n8n": {
     "n8nNodesApiVersion": 1,
+    "strict": true,
     "credentials": [
       "dist/credentials/RinwllcApi.credentials.js",
       "dist/credentials/RinwKpiApi.credentials.js"
@@ -48,7 +52,9 @@
     ]
   },
   "devDependencies": {
+    "@n8n/node-cli": "^1.4.3",
     "@types/node": "^25.0.3",
+    "eslint": "^9.39.4",
     "typescript": "~5.9.3"
   },
   "peerDependencies": {

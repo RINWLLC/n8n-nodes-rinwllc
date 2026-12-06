@@ -19,6 +19,7 @@
     "index.ts",
     "credentials/**/*",
     "nodes/**/*",
+    "nodes/**/*.json",
     "utils/**/*"
   ],
   "exclude": [

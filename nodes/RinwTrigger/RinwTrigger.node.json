@@ -1,8 +1,8 @@
 {
-	"node": "n8n-nodes-rinwllc.rinwTrigger",
+	"node": "@rinwllc/n8n-nodes-rinwllc.rinwTrigger",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
-	"categories": ["Communication", "Marketing"],
+	"categories": ["Communication", "Marketing & Content"],
 	"resources": {
 		"credentialDocumentation": [{ "url": "https://docs.rinw.sa/" }],
 		"primaryDocumentation": [{ "url": "https://github.com/RINWLLC/n8n-nodes-rinwllc#rinw-trigger" }]
